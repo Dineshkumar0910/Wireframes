@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Management - Redington AWS SMB Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#0b84da",
+              "background-light": "#f5f7f8",
+              "background-dark": "#101b22",
+              "card-light": "#ffffff",
+              "card-dark": "#182631",
+              "text-light-primary": "#101b22",
+              "text-dark-primary": "#f5f7f8",
+              "text-light-secondary": "#6b7280",
+              "text-dark-secondary": "#9ca3af",
+              "border-light": "#e5e7eb",
+              "border-dark": "#374151",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="flex h-screen">
+<!-- SideNavBar -->
+<aside class="flex-shrink-0 w-64 bg-card-light dark:bg-card-dark border-r border-border-light dark:border-border-dark">
+<div class="flex flex-col h-full p-4">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Redington AWS logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCq58y1LvujFNwqaaL_f6HCMvjvIaSexkDNMCBABXkEgFzqpuMSnJgXJ8DvVMc8M7wawsXroa7YQGsuBcUPRqCBNhtjoOXybEBMNXANLa8xl-Lb4N2HYzZZQvS9R7tk6B0SbeQX3s9fqHTpKWYhiwdFaQOhwB7WtDcsvC2bUp31BvPRkXdJ0M3xdZAhMsb5Iaq2Rg5CmUb_zzBuK8yJIEFVvd7VfQtCjIc9Ll3uh4Pj7Qc-nY-b3pwN-aNxIJkD8TdExxcNKDA6ub1k");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-light-primary dark:text-text-dark-primary text-base font-bold leading-normal">Redington AWS</h1>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-normal leading-normal">SMB Platform</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 text-text-light-secondary dark:text-text-dark-secondary hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<p class="text-sm font-medium leading-normal">User Management</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-text-light-secondary dark:text-text-dark-secondary hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<p class="text-sm font-medium leading-normal">Billing</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-text-light-secondary dark:text-text-dark-secondary hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<p class="text-sm font-medium leading-normal">Support</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-text-light-secondary dark:text-text-dark-secondary hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-3 py-2 text-text-light-secondary dark:text-text-dark-secondary hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium leading-normal">Logout</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<div class="flex-1 flex flex-col overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex-shrink-0 flex items-center justify-between whitespace-nowrap border-b border-border-light dark:border-border-dark px-6 h-16 bg-card-light dark:bg-card-dark">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap items-center gap-2">
+<a class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-medium hover:text-primary" href="#">Home</a>
+<span class="text-text-light-secondary dark:text-text-dark-secondary text-sm">/</span>
+<span class="text-text-light-primary dark:text-text-dark-primary text-sm font-medium">User Management</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 hover:bg-primary/10 text-text-light-secondary dark:text-text-dark-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 hover:bg-primary/10 text-text-light-secondary dark:text-text-dark-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">info</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAyBUGK_CwZY3pwB-CbgHzJ1rhmGlWHeNUKdsd0IPdh92Y4e8RWrOxttEEdqQzOlZdIcs9GCJB-i8dyneo8ZkhI8AA3VSdxqeJyAhtD-yL7xiYNbjohTp8JJnzJPl42xUVYMuEjCOqCLCOgJGGgG1bzFFOC36gC8SwSxAn-A5Tok8OnOLb2s9UTqsRIm4tt4NCI5ij08WRUahLZCmSod_smOHqFeya58zSu-GHVaygCd3dYimDkzWyPaePyJRkrdIDVY2frMRWiDKKY");'></div>
+</div>
+</header>
+<!-- Main content area -->
+<main class="flex-1 overflow-y-auto p-6 md:p-8">
+<div class="max-w-7xl mx-auto">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+<h1 class="text-text-light-primary dark:text-text-dark-primary text-3xl font-bold leading-tight">User Management</h1>
+</div>
+<!-- Content Card -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-border-light dark:border-border-dark">
+<!-- Card Header / Toolbar -->
+<div class="p-4 flex flex-wrap items-center justify-between gap-4 border-b border-border-light dark:border-border-dark">
+<div class="relative flex-grow sm:flex-grow-0 sm:w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-light-secondary dark:text-text-dark-secondary">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-text-light-primary dark:text-text-dark-primary" placeholder="Search users..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center overflow-hidden rounded-lg h-10 w-10 border border-border-light dark:border-border-dark text-text-light-secondary dark:text-text-dark-secondary hover:bg-primary/10 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">download</span>
+</button>
+<button class="flex items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-base">add</span>
+<span class="truncate">Invite User</span>
+</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left text-text-light-secondary dark:text-text-dark-secondary">
+<thead class="text-xs text-text-light-secondary dark:text-text-dark-secondary uppercase bg-background-light dark:bg-background-dark">
+<tr>
+<th class="px-6 py-3" scope="col">
+<div class="flex items-center gap-1 cursor-pointer">User <span class="material-symbols-outlined text-base">unfold_more</span></div>
+</th>
+<th class="px-6 py-3" scope="col">
+<div class="flex items-center gap-1 cursor-pointer">Role <span class="material-symbols-outlined text-base">unfold_more</span></div>
+</th>
+<th class="px-6 py-3" scope="col">Email</th>
+<th class="px-6 py-3" scope="col">
+<div class="flex items-center gap-1 cursor-pointer">Status <span class="material-symbols-outlined text-base">unfold_more</span></div>
+</th>
+<th class="px-6 py-3 text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-card-light dark:bg-card-dark border-b border-border-light dark:border-border-dark">
+<th class="px-6 py-4 font-medium text-text-light-primary dark:text-text-dark-primary whitespace-nowrap flex items-center gap-3" scope="row">
+<img alt="Jese image" class="w-8 h-8 rounded-full" data-alt="User avatar for Jese Leos" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm049WYUuGMQpirNLlfgvXIOHkNKWYRZ0EYlNuXIjgUfnBh8rMPKuWU0tPxljxD0PokyoF91RfqwxLimvDqbPgY9YXNE5mZsFMIqjRGXJ5kBIKq1Y02-TNpUpaWRiYf7-_M0cyFZgvsr-QD9zRquz3kEy_EmUySQrK9XbyDO_LVsrFbAw7ZQghnIrjHyMlcnDPT9ucl4f5l81B9nRdWd40a-3gByguLTXdLC64a0RZaXpfww83IwQuCTQS2DJDMBbjJNHY5yQ9RqYj"/>
+                                            Jese Leos
+                                        </th>
+<td class="px-6 py-4">Admin</td>
+<td class="px-6 py-4">jese.leos@example.com</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="font-medium text-primary hover:underline px-2">Edit</button>
+<button class="font-medium text-red-600 dark:text-red-500 hover:underline px-2">Disable</button>
+</td>
+</tr>
+<tr class="bg-card-light dark:bg-card-dark border-b border-border-light dark:border-border-dark">
+<th class="px-6 py-4 font-medium text-text-light-primary dark:text-text-dark-primary whitespace-nowrap flex items-center gap-3" scope="row">
+<img alt="Bonnie image" class="w-8 h-8 rounded-full" data-alt="User avatar for Bonnie Green" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlioy9VwcicdihUenWnp6N6VbrUk7alQaP4Rqdoyw1e0mZkXcn5EGvBOnZMdFucZ6kqZkWnOkC-dXzL21WaWbLoPE-WN_0inSK6pwfLEP1ICumqXu929P0Ltdm_YVNSdCkubmRVHyknaZoYKpMWR64-AGcjYGYsdXItr9r7T299IS0NqbmpRJRWzoCeQZR6mDZH0qB0LLiMz6B14HlS2RD5VLlec2pIoCm8cCulBnWU3Chbn4lBTZP6v5L6jlwgDhJ-UZYg_YaI1dw"/>
+                                            Bonnie Green
+                                        </th>
+<td class="px-6 py-4">Finance</td>
+<td class="px-6 py-4">bonnie.green@example.com</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="font-medium text-primary hover:underline px-2">Edit</button>
+<button class="font-medium text-red-600 dark:text-red-500 hover:underline px-2">Disable</button>
+</td>
+</tr>
+<tr class="bg-card-light dark:bg-card-dark border-b border-border-light dark:border-border-dark">
+<th class="px-6 py-4 font-medium text-text-light-primary dark:text-text-dark-primary whitespace-nowrap flex items-center gap-3" scope="row">
+<img alt="Neil image" class="w-8 h-8 rounded-full" data-alt="User avatar for Neil Sims" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbRCYtwWb-YMXU3yPpFPudn3HhVuQk51TJr2iDRxS52_uLNBLO3_NquxClnmYRl-SDwoGVnWuqq-BuIM16in-dAwxyep-xyYTm8yXL6goQ8tWGpMyviOqs2jk-yFihzjXxVyEkQfuL2FCdYSSnyV83C2KJXPgQu8lyB0xYilGnegxxT1EdDSMzQUyRKsMxy-xKK-QwvtdnvLVP_cEoCLcJJ5aUoORqNN_4Tx3_MIALLLh3t7EzNVWINE8hkZwEGSw6QxdZXA0QdCNO"/>
+                                            Neil Sims
+                                        </th>
+<td class="px-6 py-4">Technical</td>
+<td class="px-6 py-4">neil.sims@example.com</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">Invitation Sent</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="font-medium text-primary hover:underline px-2">Edit</button>
+<button class="font-medium text-red-600 dark:text-red-500 hover:underline px-2">Disable</button>
+</td>
+</tr>
+<tr class="bg-card-light dark:bg-card-dark border-b border-border-light dark:border-border-dark">
+<th class="px-6 py-4 font-medium text-text-light-primary dark:text-text-dark-primary whitespace-nowrap flex items-center gap-3" scope="row">
+<img alt="Lana image" class="w-8 h-8 rounded-full" data-alt="User avatar for Lana Byrd" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWQVMTUSg4GU-CKOBSGO4LhAZCmk8wss3aiVszCShLV2zUyp-viwy8Hup054Y39exnKCtJtcLxoNhJvPBmyihANuh4l1ZOzP0Nsd9PhdLCYbA7URb9SveS04nS_ytO_VnuWuGCxxuje1GSECj0dL6DWgTsg0-vEXDJLcbYrZt2nxShsOhat7szCBZvWPlS90vKxuTVmMdO2iBOdfWfNIbzMb3gLPkp5WvniMD5PNfYA3LKl1qEqqVYF74s6Ssx1m-tR5HduYTVmrgt"/>
+                                            Lana Byrd
+                                        </th>
+<td class="px-6 py-4">Technical</td>
+<td class="px-6 py-4">lana.byrd@example.com</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-200 text-gray-800">Disabled</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="font-medium text-primary hover:underline px-2">Edit</button>
+<button class="font-medium text-green-600 dark:text-green-500 hover:underline px-2">Enable</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination -->
+<nav aria-label="Table navigation" class="flex items-center justify-between p-4">
+<span class="text-sm font-normal text-text-light-secondary dark:text-text-dark-secondary">Showing <span class="font-semibold text-text-light-primary dark:text-text-dark-primary">1-10</span> of <span class="font-semibold text-text-light-primary dark:text-text-dark-primary">1000</span></span>
+<ul class="inline-flex items-center -space-x-px">
+<li>
+<a class="block px-3 py-2 ml-0 leading-tight text-text-light-secondary dark:text-text-dark-secondary bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-l-lg hover:bg-background-light dark:hover:bg-background-dark hover:text-text-light-primary dark:hover:text-text-dark-primary" href="#">
+<span class="sr-only">Previous</span>
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</a>
+</li>
+<li>
+<a class="px-3 py-2 leading-tight text-text-light-secondary dark:text-text-dark-secondary bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark hover:text-text-light-primary dark:hover:text-text-dark-primary" href="#">1</a>
+</li>
+<li>
+<a class="px-3 py-2 leading-tight text-text-light-secondary dark:text-text-dark-secondary bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark hover:text-text-light-primary dark:hover:text-text-dark-primary" href="#">2</a>
+</li>
+<li>
+<a aria-current="page" class="z-10 px-3 py-2 leading-tight text-primary bg-primary/10 border border-primary hover:bg-primary/20" href="#">3</a>
+</li>
+<li>
+<a class="px-3 py-2 leading-tight text-text-light-secondary dark:text-text-dark-secondary bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark hover:text-text-light-primary dark:hover:text-text-dark-primary" href="#">...</a>
+</li>
+<li>
+<a class="block px-3 py-2 leading-tight text-text-light-secondary dark:text-text-dark-secondary bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-r-lg hover:bg-background-light dark:hover:bg-background-dark hover:text-text-light-primary dark:hover:text-text-dark-primary" href="#">
+<span class="sr-only">Next</span>
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

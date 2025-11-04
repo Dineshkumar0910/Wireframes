@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Feedback Management - Redington AWS SMB Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00529B", // Redington Corporate Blue
+                        "background-light": "#F5F7FA",
+                        "background-dark": "#101b22",
+                        "secondary-text": "#6C757D",
+                        "border-color": "#E9ECEF",
+                        "status-green": "#28A745",
+                        "status-yellow": "#FFC107",
+                        "status-blue": "#17A2B8",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-200">
+<div class="flex h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex-shrink-0 w-64 bg-white dark:bg-background-dark border-r border-border-color dark:border-gray-700 flex flex-col">
+<div class="flex items-center gap-3 p-4 border-b border-border-color dark:border-gray-700">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="AWS Partner Inc. company logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBAhQ8vH5flin0DAptwzW9jWbi2dhZU70VJvteZlE276_eg1HaaF-gtOFLLrlBJocqF3dTQL96m56d1uecswo_x9R3cVewsJkXItyeAu4J9M6bNmgDZKdSe3EOA6CbV1x1KdvCJK7eeBFZHqsrNb5FtV9rSXj0drj-vfTahQUJWmGyfdw4-1nT5C43Z3riPjylMVRB8cWgnhJItcoOihIHdULin5CQLyziuyS2Uew7x-LucNgkKH-FLYqpIZPR_6Q9Cji-gfF4l75iy");'></div>
+<div class="flex flex-col">
+<h1 class="text-gray-900 dark:text-white text-base font-medium leading-normal">AWS Partner Inc.</h1>
+<p class="text-secondary-text text-sm font-normal leading-normal">Publisher</p>
+</div>
+</div>
+<nav class="flex-grow p-4">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-gray-700 dark:text-gray-300 dark:hover:bg-primary/20" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-gray-700 dark:text-gray-300 dark:hover:bg-primary/20" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium leading-normal">Customers</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-gray-700 dark:text-gray-300 dark:hover:bg-primary/20" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<p class="text-sm font-medium leading-normal">Billing</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:bg-primary/20" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1, 'wght' 500;">chat</span>
+<p class="text-sm font-medium leading-normal">Feedback</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-gray-700 dark:text-gray-300 dark:hover:bg-primary/20" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+</div>
+</nav>
+<div class="p-4 border-t border-border-color dark:border-gray-700">
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-gray-700 dark:text-gray-300 dark:hover:bg-primary/20" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-gray-700 dark:text-gray-300 dark:hover:bg-primary/20" href="#">
+<span class="material-symbols-outlined">help</span>
+<p class="text-sm font-medium leading-normal">Help &amp; Support</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<div class="flex-1 flex flex-col overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex-shrink-0 flex items-center justify-between whitespace-nowrap border-b border-border-color dark:border-gray-700 px-6 py-3 bg-white dark:bg-background-dark">
+<div class="flex items-center gap-4 text-gray-900 dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"></path>
+<path d="M12 12l8.79 8.79A9.954 9.954 0 0 1 12 22V12z"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Redington AWS SMB Platform</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAedIJDpW7Sa4bFLbX4SnPcoMMg6zmJshQKZJdJtzuS0bX6tiuLx_5Ufc6bqT3zs85uBa4P5AVjAMD0p4vH_am3DkbiEKMVPx2o6NLjd74JxKR5XwLL3hnIvj1J8NEJjfuVtVRD1aLfkhubvf0JqPeHPZOlxTysmtj5cLLhjn3YPDFv-v9fIh0XTt8E_brWpehIJjWU3l1Krx7N8AsdjfzLyjYnYtGYu_w6cuYJLClZvEqd8nECXxOGpyBWKeRpGHWllSSRkNF-eQPQ");'></div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 overflow-x-hidden overflow-y-auto bg-background-light dark:bg-background-dark p-6 lg:p-8">
+<div class="max-w-7xl mx-auto">
+<!-- PageHeading -->
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+<div class="flex flex-col gap-1">
+<p class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Feedback Management</p>
+<p class="text-secondary-text text-base font-normal leading-normal">View, manage, and respond to all partner feedback.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] gap-2 hover:bg-primary/90">
+<span class="material-symbols-outlined text-base">download</span>
+<span class="truncate">Export CSV</span>
+</button>
+</div>
+<!-- Filter Bar -->
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-border-color dark:border-gray-700 p-4 mb-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary-text pointer-events-none">star</span>
+<select class="w-full h-10 pl-10 pr-4 text-sm bg-background-light dark:bg-gray-700 border-border-color dark:border-gray-600 rounded-lg focus:ring-primary focus:border-primary">
+<option>All Ratings</option>
+<option>★★★★★</option>
+<option>★★★★☆</option>
+<option>★★★☆☆</option>
+<option>★★☆☆☆</option>
+<option>★☆☆☆☆</option>
+</select>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary-text pointer-events-none">badge</span>
+<select class="w-full h-10 pl-10 pr-4 text-sm bg-background-light dark:bg-gray-700 border-border-color dark:border-gray-600 rounded-lg focus:ring-primary focus:border-primary">
+<option>All Personas</option>
+<option>Sales</option>
+<option>Technical</option>
+<option>Manager</option>
+</select>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary-text pointer-events-none">calendar_today</span>
+<input class="w-full h-10 pl-10 pr-4 text-sm bg-background-light dark:bg-gray-700 border-border-color dark:border-gray-600 rounded-lg focus:ring-primary focus:border-primary" onblur="(this.type='text')" onfocus="(this.type='date')" placeholder="Date Range" type="text"/>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary-text pointer-events-none">search</span>
+<input class="w-full h-10 pl-10 pr-4 text-sm bg-background-light dark:bg-gray-700 border-border-color dark:border-gray-600 rounded-lg focus:ring-primary focus:border-primary" placeholder="Search feedback..." type="search"/>
+</div>
+</div>
+</div>
+<!-- Table -->
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-border-color dark:border-gray-700 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="bg-gray-50 dark:bg-gray-700 text-xs text-secondary-text uppercase tracking-wider">
+<tr>
+<th class="px-6 py-3 font-medium" scope="col">Feedback ID</th>
+<th class="px-6 py-3 font-medium" scope="col">Rating</th>
+<th class="px-6 py-3 font-medium" scope="col">Comment</th>
+<th class="px-6 py-3 font-medium" scope="col">Submission Date</th>
+<th class="px-6 py-3 font-medium" scope="col">Status</th>
+<th class="px-6 py-3 font-medium text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-border-color dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600/20">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">FB-84392</td>
+<td class="px-6 py-4 text-yellow-400">★★★★☆</td>
+<td class="px-6 py-4 max-w-sm truncate text-secondary-text">The onboarding process was mostly smooth, but the final step was a bit confusing...</td>
+<td class="px-6 py-4 text-secondary-text">2023-10-26</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-green/10 text-status-green">Resolved</span>
+</td>
+<td class="px-6 py-4 text-right">
+<a class="font-medium text-primary hover:underline" href="#">View</a>
+</td>
+</tr>
+<tr class="border-b border-border-color dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600/20">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">FB-84391</td>
+<td class="px-6 py-4 text-yellow-400">★★★★★</td>
+<td class="px-6 py-4 max-w-sm truncate text-secondary-text">Excellent platform, very intuitive and powerful. The new reporting feature is a game-changer!</td>
+<td class="px-6 py-4 text-secondary-text">2023-10-25</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-blue/10 text-status-blue">New</span>
+</td>
+<td class="px-6 py-4 text-right">
+<a class="font-medium text-primary hover:underline" href="#">View</a>
+</td>
+</tr>
+<tr class="border-b border-border-color dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600/20">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">FB-84390</td>
+<td class="px-6 py-4 text-yellow-400">★★★☆☆</td>
+<td class="px-6 py-4 max-w-sm truncate text-secondary-text">I'm having trouble integrating the API. The documentation seems to be outdated.</td>
+<td class="px-6 py-4 text-secondary-text">2023-10-25</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-yellow/10 text-status-yellow">In Progress</span>
+</td>
+<td class="px-6 py-4 text-right">
+<a class="font-medium text-primary hover:underline" href="#">View</a>
+</td>
+</tr>
+<tr class="border-b border-border-color dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600/20">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">FB-84389</td>
+<td class="px-6 py-4 text-yellow-400">★★★★☆</td>
+<td class="px-6 py-4 max-w-sm truncate text-secondary-text">Great support team, they helped me resolve my issue within minutes. Highly recommend.</td>
+<td class="px-6 py-4 text-secondary-text">2023-10-24</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-green/10 text-status-green">Resolved</span>
+</td>
+<td class="px-6 py-4 text-right">
+<a class="font-medium text-primary hover:underline" href="#">View</a>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-600/20">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">FB-84388</td>
+<td class="px-6 py-4 text-yellow-400">★★☆☆☆</td>
+<td class="px-6 py-4 max-w-sm truncate text-secondary-text">The platform is frequently slow during peak hours, which affects our productivity.</td>
+<td class="px-6 py-4 text-secondary-text">2023-10-23</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-yellow/10 text-status-yellow">In Progress</span>
+</td>
+<td class="px-6 py-4 text-right">
+<a class="font-medium text-primary hover:underline" href="#">View</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<nav aria-label="Table navigation" class="flex items-center justify-between p-4 border-t border-border-color dark:border-gray-700">
+<span class="text-sm font-normal text-secondary-text">Showing <span class="font-semibold text-gray-900 dark:text-white">1-5</span> of <span class="font-semibold text-gray-900 dark:text-white">100</span></span>
+<div class="inline-flex items-center -space-x-px">
+<a class="px-3 h-8 ml-0 leading-tight text-secondary-text bg-white dark:bg-gray-800 border border-border-color dark:border-gray-700 rounded-l-lg hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-white flex items-center" href="#">Previous</a>
+<a class="px-3 h-8 leading-tight text-secondary-text bg-white dark:bg-gray-800 border border-border-color dark:border-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-white flex items-center" href="#">1</a>
+<a class="px-3 h-8 leading-tight text-secondary-text bg-white dark:bg-gray-800 border border-border-color dark:border-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-white flex items-center" href="#">2</a>
+<a aria-current="page" class="z-10 px-3 h-8 leading-tight text-primary bg-primary/10 border border-primary hover:bg-primary/20 flex items-center" href="#">3</a>
+<a class="px-3 h-8 leading-tight text-secondary-text bg-white dark:bg-gray-800 border border-border-color dark:border-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-white flex items-center" href="#">...</a>
+<a class="px-3 h-8 leading-tight text-secondary-text bg-white dark:bg-gray-800 border border-border-color dark:border-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-white flex items-center" href="#">20</a>
+<a class="px-3 h-8 leading-tight text-secondary-text bg-white dark:bg-gray-800 border border-border-color dark:border-gray-700 rounded-r-lg hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-white flex items-center" href="#">Next</a>
+</div>
+</nav>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

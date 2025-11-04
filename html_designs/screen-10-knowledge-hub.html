@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Knowledge Hub - Redington AWS SMB Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF9900", // AWS Orange
+                        "secondary": "#232F3E", // AWS Dark Blue/Gray
+                        "neutral-light": "#F2F3F3",
+                        "neutral-medium": "#545B64",
+                        "neutral-dark": "#101b22",
+                        "background-light": "#F2F3F3", // Light Gray
+                        "background-dark": "#101b22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex h-screen w-64 flex-col justify-between bg-white dark:bg-secondary p-4 border-r border-neutral-light dark:border-neutral-dark">
+<div class="flex flex-col gap-4">
+<div class="flex gap-3 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Redington company logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAw1y5Crl4nSHfB1vtlie5gSybDUkEm1Cg7qdJ8PkuCwv1VxoYtJiv9I0ucqTgJ3TyG7YqIo_Q8Y9SA-tNUzYL8iY1vj3znn6txn05nfLBseYSXy4HCKuIhLoGeB4yMI2mrTN2pREYC8GYDqbHQA2F-x5LX2Ga8HX33r6hcLzh2HzXnzePEs0E13pb1Iy_DlMgjiIoERc4FW5Dw9javQUrSIqmIW7curMuuKgt-p_FeDF0xo1u_XctVcQPvL7foryXhS4AgghpvwbRX");'></div>
+<div class="flex flex-col">
+<h1 class="text-secondary dark:text-white text-base font-medium leading-normal">Redington</h1>
+<p class="text-neutral-medium dark:text-neutral-light text-sm font-normal leading-normal">Partner Portal</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-neutral-light dark:hover:bg-neutral-dark/50 text-secondary dark:text-neutral-light" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-neutral-light dark:hover:bg-neutral-dark/50 text-secondary dark:text-neutral-light" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium leading-normal">Customers</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-neutral-light dark:hover:bg-neutral-dark/50 text-secondary dark:text-neutral-light" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<p class="text-sm font-medium leading-normal">Products</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary dark:bg-primary/30" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">import_contacts</span>
+<p class="text-sm font-medium leading-normal">Knowledge Hub</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-neutral-light dark:hover:bg-neutral-dark/50 text-secondary dark:text-neutral-light" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-secondary text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Contact Support</span>
+</button>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-neutral-light dark:hover:bg-neutral-dark/50 text-secondary dark:text-neutral-light" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-neutral-light dark:hover:bg-neutral-dark/50 text-secondary dark:text-neutral-light" href="#">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium leading-normal">Logout</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col h-screen overflow-y-auto">
+<!-- TopNavBar -->
+<header class="flex sticky top-0 z-10 items-center justify-between whitespace-nowrap border-b border-solid border-neutral-light dark:border-neutral-dark bg-white/80 dark:bg-secondary/80 backdrop-blur-sm px-10 py-3">
+<div class="flex items-center gap-4 text-secondary dark:text-white">
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Knowledge Hub</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4">
+<div class="flex gap-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-secondary text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Add New Article</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-neutral-light dark:bg-neutral-dark/50 text-secondary dark:text-neutral-light gap-2 min-w-0 px-2.5">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-neutral-light dark:bg-neutral-dark/50 text-secondary dark:text-neutral-light gap-2 min-w-0 px-2.5">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCEzKUcc0N9iNQ1p6bnWbMosDy6qhR7yOuIQ6zYSV4HBmSGkO5yYAUwSVuR4I65Rd6EF1CgoaFmx_Csrx8TFncEcbdD2VNW5X54AMNAoSjTjfZsqqfT5UX1SnAEj3U6PTSTklXYHoVY9YAEaaacLWYJCR6dJVYC4kC422kjtXJA6rKVRGPRYoZRBm92AQoSOkyewvDngju6o-f3fOqkZ9ZOHbJy3N_sIURpqLCXEDalYxV_FLih9UO9mBcVJX5iGQyw3Mbtw6zn-6y0");'></div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-10 space-y-8">
+<!-- Filter Panel -->
+<div class="flex flex-col sm:flex-row flex-wrap items-end gap-4 p-6 bg-white dark:bg-secondary rounded-lg border border-neutral-light dark:border-neutral-dark">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-secondary dark:text-white text-sm font-medium leading-normal pb-2">Filter by Category</p>
+<select class="form-select flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-secondary dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-neutral-medium/50 bg-white dark:bg-secondary h-12 p-[15px] text-base font-normal leading-normal">
+<option>All Categories</option>
+<option>Getting Started</option>
+<option>Billing &amp; Cost</option>
+<option>Security</option>
+<option>Advanced</option>
+</select>
+</label>
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-secondary dark:text-white text-sm font-medium leading-normal pb-2">Filter by Tags</p>
+<select class="form-select flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-secondary dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-neutral-medium/50 bg-white dark:bg-secondary h-12 p-[15px] text-base font-normal leading-normal">
+<option>All Tags</option>
+<option>S3</option>
+<option>EC2</option>
+<option>Beginner</option>
+<option>IAM</option>
+</select>
+</label>
+<div class="flex gap-3">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-4 bg-primary text-secondary text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Apply Filters</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-4 bg-neutral-light dark:bg-neutral-dark/50 text-secondary dark:text-neutral-light text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Clear Filters</span>
+</button>
+</div>
+</div>
+<!-- Data Table Module -->
+<div class="bg-white dark:bg-secondary rounded-lg border border-neutral-light dark:border-neutral-dark overflow-hidden">
+<!-- Table Toolbar -->
+<div class="flex justify-between items-center gap-4 p-4 border-b border-neutral-light dark:border-neutral-dark">
+<div class="relative min-w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-medium">search</span>
+<input class="form-input w-full pl-10 pr-4 py-2 rounded-lg border-neutral-medium/50 focus:ring-2 focus:ring-primary/50 focus:border-primary bg-white dark:bg-secondary text-secondary dark:text-white placeholder:text-neutral-medium" placeholder="Search articles..."/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg text-secondary dark:text-neutral-light hover:bg-neutral-light dark:hover:bg-neutral-dark/50">
+<span class="material-symbols-outlined">swap_vert</span>
+</button>
+<button class="p-2 rounded-lg text-secondary dark:text-neutral-light hover:bg-neutral-light dark:hover:bg-neutral-dark/50">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left text-secondary dark:text-neutral-light">
+<thead class="bg-neutral-light dark:bg-neutral-dark/50 text-xs uppercase font-semibold">
+<tr>
+<th class="px-6 py-3" scope="col">Title</th>
+<th class="px-6 py-3" scope="col">Tags</th>
+<th class="px-6 py-3" scope="col">Published On</th>
+<th class="px-6 py-3 text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-neutral-light dark:border-neutral-dark hover:bg-neutral-light/50 dark:hover:bg-neutral-dark/30">
+<td class="px-6 py-4 font-medium">Getting Started with AWS S3</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<span class="bg-primary/20 text-primary text-xs font-semibold px-2.5 py-1 rounded-full">S3</span>
+<span class="bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300 text-xs font-semibold px-2.5 py-1 rounded-full">Beginner</span>
+</div>
+</td>
+<td class="px-6 py-4 text-neutral-medium dark:text-neutral-light/70">15 Aug 2023</td>
+<td class="px-6 py-4 text-right">
+<button class="font-bold text-primary hover:underline">View Article</button>
+</td>
+</tr>
+<tr class="border-b border-neutral-light dark:border-neutral-dark hover:bg-neutral-light/50 dark:hover:bg-neutral-dark/30">
+<td class="px-6 py-4 font-medium">Best Practices for EC2 Instance Security</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<span class="bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-300 text-xs font-semibold px-2.5 py-1 rounded-full">EC2</span>
+<span class="bg-red-100 dark:bg-red-900/50 text-red-800 dark:text-red-300 text-xs font-semibold px-2.5 py-1 rounded-full">Security</span>
+</div>
+</td>
+<td class="px-6 py-4 text-neutral-medium dark:text-neutral-light/70">10 Aug 2023</td>
+<td class="px-6 py-4 text-right">
+<button class="font-bold text-primary hover:underline">View Article</button>
+</td>
+</tr>
+<tr class="border-b border-neutral-light dark:border-neutral-dark hover:bg-neutral-light/50 dark:hover:bg-neutral-dark/30">
+<td class="px-6 py-4 font-medium">Understanding AWS IAM Roles</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<span class="bg-red-100 dark:bg-red-900/50 text-red-800 dark:text-red-300 text-xs font-semibold px-2.5 py-1 rounded-full">Security</span>
+<span class="bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-300 text-xs font-semibold px-2.5 py-1 rounded-full">IAM</span>
+</div>
+</td>
+<td class="px-6 py-4 text-neutral-medium dark:text-neutral-light/70">05 Aug 2023</td>
+<td class="px-6 py-4 text-right">
+<button class="font-bold text-primary hover:underline">View Article</button>
+</td>
+</tr>
+<tr class="border-b border-neutral-light dark:border-neutral-dark hover:bg-neutral-light/50 dark:hover:bg-neutral-dark/30">
+<td class="px-6 py-4 font-medium">Managing Costs with AWS Budgets</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<span class="bg-yellow-100 dark:bg-yellow-900/50 text-yellow-800 dark:text-yellow-300 text-xs font-semibold px-2.5 py-1 rounded-full">Billing</span>
+<span class="bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300 text-xs font-semibold px-2.5 py-1 rounded-full">Beginner</span>
+</div>
+</td>
+<td class="px-6 py-4 text-neutral-medium dark:text-neutral-light/70">01 Aug 2023</td>
+<td class="px-6 py-4 text-right">
+<button class="font-bold text-primary hover:underline">View Article</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex justify-between items-center p-4">
+<span class="text-sm text-neutral-medium dark:text-neutral-light/70">Showing 1-4 of 25</span>
+<div class="inline-flex -space-x-px text-sm">
+<a class="flex items-center justify-center px-3 h-8 ms-0 leading-tight text-neutral-medium bg-white border border-neutral-light rounded-s-lg hover:bg-neutral-light hover:text-secondary dark:bg-secondary dark:border-neutral-dark dark:text-neutral-light dark:hover:bg-neutral-dark/50 dark:hover:text-white" href="#">Previous</a>
+<a class="flex items-center justify-center px-3 h-8 leading-tight text-neutral-medium bg-white border border-neutral-light hover:bg-neutral-light hover:text-secondary dark:bg-secondary dark:border-neutral-dark dark:text-neutral-light dark:hover:bg-neutral-dark/50 dark:hover:text-white" href="#">1</a>
+<a aria-current="page" class="flex items-center justify-center px-3 h-8 text-secondary border border-primary bg-primary/20 hover:bg-primary/30 dark:border-primary dark:text-white dark:bg-primary/30" href="#">2</a>
+<a class="flex items-center justify-center px-3 h-8 leading-tight text-neutral-medium bg-white border border-neutral-light hover:bg-neutral-light hover:text-secondary dark:bg-secondary dark:border-neutral-dark dark:text-neutral-light dark:hover:bg-neutral-dark/50 dark:hover:text-white" href="#">3</a>
+<a class="flex items-center justify-center px-3 h-8 leading-tight text-neutral-medium bg-white border border-neutral-light rounded-e-lg hover:bg-neutral-light hover:text-secondary dark:bg-secondary dark:border-neutral-dark dark:text-neutral-light dark:hover:bg-neutral-dark/50 dark:hover:text-white" href="#">Next</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

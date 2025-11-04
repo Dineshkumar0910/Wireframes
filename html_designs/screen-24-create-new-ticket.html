@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create New Ticket</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0d93f2",
+            "background-light": "#f5f7f8",
+            "background-dark": "#101b22",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+  </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="w-64 flex-shrink-0 bg-white dark:bg-[#1A2832] border-r border-gray-200 dark:border-gray-700">
+<div class="flex h-full flex-col justify-between p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 p-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Redington AWS logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD9uJwRVb7sjxb7cms7k5ZqLtgBK_X09TSyHRq7rQfLRAdY3Sk9v0LbvkTySm6KQQFskxiANnrY7qpw2Rad6jixyDCNPgPMzpaT9saWc_STNaIeVzpUdcrhTAsYcjjtXYMPWVYwG940ta08N9vSDhTF76u-jOh3fiKXdk_ro6TZhUxY6ROrA7EoZBWws0lFx1teVNBGkHdae3ZamsibrxScjK9FZ-N3ta2DBDmwbmjgfF7CckYsx7VV0Tn411McLVRVFo8uYe3nZsOh");'></div>
+<div class="flex flex-col">
+<h1 class="text-gray-900 dark:text-gray-100 text-base font-medium leading-normal">Redington AWS</h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">SMB Platform</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300" href="#">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:bg-primary/20 dark:text-white" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<p class="text-sm font-medium">Tickets</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300" href="#">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">group</span>
+<p class="text-sm font-medium">Users</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300" href="#">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">credit_card</span>
+<p class="text-sm font-medium">Billing</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300" href="#">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">monitoring</span>
+<p class="text-sm font-medium">Reports</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300" href="#">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300" href="#">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">logout</span>
+<p class="text-sm font-medium">Logout</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-6 md:p-10">
+<div class="max-w-4xl mx-auto">
+<!-- PageHeading -->
+<div class="mb-8">
+<h1 class="text-gray-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Create New Ticket</h1>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal mt-2">Fill out the form below to submit a new support request.</p>
+</div>
+<!-- Form Card -->
+<div class="bg-white dark:bg-[#1A2832] rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+<form class="p-6 md:p-8 space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Category TextField -->
+<label class="flex flex-col">
+<p class="text-gray-900 dark:text-gray-100 text-sm font-medium leading-normal pb-2">Category</p>
+<select class="form-select w-full rounded-lg text-gray-900 dark:text-gray-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-600 bg-background-light dark:bg-background-dark h-12 placeholder:text-gray-400 dark:placeholder:text-gray-500 px-4 text-base font-normal leading-normal">
+<option disabled="" selected="">Select a category</option>
+<option value="billing">Billing</option>
+<option value="technical">Technical Support</option>
+<option value="account">Account Issue</option>
+<option value="general">General Inquiry</option>
+</select>
+</label>
+<!-- Subject TextField -->
+<label class="flex flex-col">
+<p class="text-gray-900 dark:text-gray-100 text-sm font-medium leading-normal pb-2">Subject</p>
+<input class="form-input w-full rounded-lg text-gray-900 dark:text-gray-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-600 bg-background-light dark:bg-background-dark h-12 placeholder:text-gray-400 dark:placeholder:text-gray-500 px-4 text-base font-normal leading-normal" placeholder="Enter a concise summary of the issue" value=""/>
+</label>
+</div>
+<!-- Description TextField -->
+<label class="flex flex-col">
+<p class="text-gray-900 dark:text-gray-100 text-sm font-medium leading-normal pb-2">Description</p>
+<textarea class="form-textarea w-full rounded-lg text-gray-900 dark:text-gray-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-600 bg-background-light dark:bg-background-dark min-h-36 placeholder:text-gray-400 dark:placeholder:text-gray-500 p-4 text-base font-normal leading-normal" placeholder="Provide a detailed explanation of the problem, including steps to reproduce, if applicable."></textarea>
+</label>
+<!-- Attachments -->
+<div class="flex flex-col">
+<p class="text-gray-900 dark:text-gray-100 text-sm font-medium leading-normal pb-2">Attachments</p>
+<div class="flex justify-center items-center w-full">
+<label class="flex flex-col items-center justify-center w-full h-48 border-2 border-gray-300 dark:border-gray-600 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:hover:border-gray-500 dark:hover:bg-gray-600" for="dropzone-file">
+<div class="flex flex-col items-center justify-center pt-5 pb-6">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400 text-4xl">cloud_upload</span>
+<p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, PDF, or LOG (MAX. 10MB)</p>
+</div>
+<input class="hidden" id="dropzone-file" type="file"/>
+</label>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
+<button class="px-5 py-2.5 rounded-lg text-sm font-semibold bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600" type="button">Cancel</button>
+<button class="px-5 py-2.5 rounded-lg text-sm font-semibold bg-primary text-white hover:bg-primary/90" type="submit">Submit Ticket</button>
+</div>
+</form>
+</div>
+</div>
+</main>
+</div>
+</body></html>

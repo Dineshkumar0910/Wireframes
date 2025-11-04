@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Event Details - Partner Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b84da",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101b22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="w-64 flex-shrink-0 bg-white dark:bg-slate-900/50 border-r border-slate-200 dark:border-slate-800 flex flex-col">
+<div class="p-4 border-b border-slate-200 dark:border-slate-800">
+<div class="flex gap-3 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Partner logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDvOUFHPQeNd4Vh_Xb6hBTqNyZYDdfgREwYW8c2y31cd4p8hTFq-2Ix-Dc7_xlaRhSwY0shhxr-eMJY7uD5lWCdn3h1LhH9OyHcSAXCI-hIXT8sohVheZoYFJzvo-suAvGzCtftrPoCPF7CJEm5Izm7McOHMGMpCJ3PYvatbq_PA4E0osP9Dbc4-wgGGE3yjImgkuQqd87uz4A9vvSkfO-guQ2zdsGPdl4nxIsc8MGHCJRXQJTOsDwKYFIcINXdmvoe-vyK3HQTvWJh");'></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-medium leading-normal">Partner Name</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">SMB Platform</p>
+</div>
+</div>
+</div>
+<nav class="flex-grow p-4">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">dashboard</span>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-primary/20" href="#">
+<span class="material-symbols-outlined text-primary dark:text-primary">event</span>
+<p class="text-primary dark:text-primary text-sm font-medium leading-normal">Events</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">folder</span>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Resources</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">group</span>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Partners</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">bar_chart</span>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Reports</p>
+</a>
+</div>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">settings</span>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">help</span>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Support</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-10 py-3 bg-white dark:bg-slate-900/50 flex-shrink-0">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Event Details</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg size-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined !text-[20px]">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCWoRtZ_XJdlxaqxtri7SudqBXtk-kkQLPGQ-zMdin3ldaJbMenpJ2zX3R42k0UCkbR3wHKBhCCwLNHky5Yr-DYylwr2ieMKciwKogfdxohQXicg93aeV-wDwEj0qxVFFvHkq8E7UdDaC9Pfr6EcZoV1GYPD9ezQa415FTRLV4ZKifR_G99gNs2FG3gQKrVzCUV49_FqHxyd8cHrxNxF7iuVoUJJ9uk1SvkQ4ZKx5DQmDRPvlHXchHa5hc2tu9PKKbf2JqHrw4F7F_e");'></div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto p-10">
+<div class="max-w-5xl mx-auto">
+<!-- Header with Breadcrumbs and Buttons -->
+<div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap items-center gap-2">
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-base font-medium leading-normal transition-colors" href="#">Dashboard</a>
+<span class="text-slate-400 dark:text-slate-500 text-base font-medium leading-normal">/</span>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-base font-medium leading-normal transition-colors" href="#">Events</a>
+<span class="text-slate-400 dark:text-slate-500 text-base font-medium leading-normal">/</span>
+<span class="text-slate-800 dark:text-slate-200 text-base font-medium leading-normal">AWS Immersion Day</span>
+</div>
+<!-- ButtonGroup -->
+<div class="flex gap-3">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 text-sm font-bold leading-normal tracking-[0.015em] transition-colors gap-2">
+<span class="material-symbols-outlined !text-lg">arrow_back</span>
+<span class="truncate">Back</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white hover:bg-primary/90 text-sm font-bold leading-normal tracking-[0.015em] transition-colors">
+<span class="truncate">Register Now</span>
+</button>
+</div>
+</div>
+<!-- Main Content Cards -->
+<div class="flex flex-col gap-8">
+<!-- Event Overview Card -->
+<div class="rounded-xl shadow-[0_0_4px_rgba(0,0,0,0.05)] dark:shadow-[0_0_4px_rgba(0,0,0,0.5)] bg-white dark:bg-slate-900/50 @container">
+<div class="w-full bg-center bg-no-repeat aspect-[16/5] bg-cover rounded-t-xl" data-alt="Abstract banner for AWS event" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDBHiVMwh0q9yX6PtPZ6Bmga84mbadshtTP0KHzgGrzXyHS6pxK3fJkPBOIubd2vOlaDRowb8RwuqJ2aZNsbNsfx_jIFhKNIHEkWNG4SlpIBZ2Kxi5zzh9mWirvA_RqDpzNPxkqwFjzGM4zBUB6NLJKfcDRWry9SSdTbnCz48rSOqLC3GxtJdTnl8ecnFJJYLhf_DlWzH4WFRyzqLfTdEguXk2qdvr93CdVkchZhP_F6Kq5ei6RtGAN64jUjbV7i0cFwjzvAjvevpBE");'></div>
+<div class="p-6">
+<p class="text-primary text-sm font-medium leading-normal mb-1">Webinar | Virtual</p>
+<h3 class="text-slate-900 dark:text-white text-2xl font-bold leading-tight tracking-tight mb-4">AWS Immersion Day: Mastering Cloud Solutions</h3>
+<p class="text-slate-600 dark:text-slate-300 text-base font-normal leading-relaxed mb-6">
+                                    A deep dive into advanced AWS services for SMBs. Learn from certified experts about cloud architecture, security best practices, and cost optimization strategies to accelerate your business growth.
+                                </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-slate-200 dark:border-slate-800 pt-6">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">calendar_month</span>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Date</p>
+<p class="text-slate-800 dark:text-slate-200 font-medium">October 26, 2024</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">schedule</span>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Time</p>
+<p class="text-slate-800 dark:text-slate-200 font-medium">10:00 AM - 2:00 PM (PST)</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">groups</span>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Target Audience</p>
+<p class="text-slate-800 dark:text-slate-200 font-medium">Technical Leads, Solution Architects</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Agenda Card -->
+<div class="rounded-xl shadow-[0_0_4px_rgba(0,0,0,0.05)] dark:shadow-[0_0_4px_rgba(0,0,0,0.5)] bg-white dark:bg-slate-900/50 p-6">
+<h4 class="text-slate-900 dark:text-white text-xl font-bold leading-tight mb-4">Agenda</h4>
+<div class="flex flex-col gap-4">
+<div class="flex gap-4 p-4 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+<div class="text-primary font-bold w-24 flex-shrink-0">10:00 AM</div>
+<div>
+<p class="text-slate-800 dark:text-slate-200 font-medium">Introduction to Advanced AWS Services</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">John Doe, Senior Cloud Architect</p>
+</div>
+</div>
+<div class="flex gap-4 p-4 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+<div class="text-primary font-bold w-24 flex-shrink-0">11:30 AM</div>
+<div>
+<p class="text-slate-800 dark:text-slate-200 font-medium">Security Best Practices on AWS</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Jane Smith, Security Specialist</p>
+</div>
+</div>
+<div class="flex gap-4 p-4 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+<div class="text-primary font-bold w-24 flex-shrink-0">01:00 PM</div>
+<div>
+<p class="text-slate-800 dark:text-slate-200 font-medium">Cost Optimization Strategies &amp; Q&amp;A</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">All Speakers</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Registration & Links Card -->
+<div class="rounded-xl shadow-[0_0_4px_rgba(0,0,0,0.05)] dark:shadow-[0_0_4px_rgba(0,0,0,0.5)] bg-white dark:bg-slate-900/50 p-6">
+<h4 class="text-slate-900 dark:text-white text-xl font-bold leading-tight mb-2">Registration</h4>
+<div class="flex items-center justify-between flex-wrap gap-4">
+<p class="text-slate-600 dark:text-slate-300">
+                                    Secure your spot for this exclusive event. Click the link to register via HubSpot.
+                                </p>
+<a class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/10 dark:bg-primary/20 text-primary hover:bg-primary/20 dark:hover:bg-primary/30 text-sm font-medium leading-normal transition-colors gap-2" href="#">
+<span class="truncate">View on HubSpot Page</span>
+<span class="material-symbols-outlined !text-lg">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

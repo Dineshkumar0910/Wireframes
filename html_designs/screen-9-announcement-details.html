@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Announcement Details - Redington AWS SMB Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF9900", // AWS Orange
+                        "background-light": "#F8F9FA", // Off-white/light grey
+                        "background-dark": "#0f1b23",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1a2a38",
+                        "text-primary-light": "#212529", // Near-black
+                        "text-primary-dark": "#F8F9FA",
+                        "text-secondary-light": "#6C757D", // Lighter grey
+                        "text-secondary-dark": "#a0aec0",
+                        "border-light": "#E9ECEF", // Light grey border
+                        "border-dark": "#2d3748"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-primary-light dark:text-text-primary-dark">
+<div class="flex h-screen">
+<!-- SideNavBar -->
+<aside class="flex flex-col w-64 border-r border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark flex-shrink-0">
+<div class="flex flex-col flex-grow p-4">
+<div class="flex items-center gap-3 mb-6">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Redington AWS company logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA83wgJVV5cVrMVOfp2EA68dLzkcw3VZCT_bz1w6YB_Ksmx7FAdrt-4PCcLncJ9jHbIS12L29womM03UDVv3dfzHuRDa-ddA95SQvuzahC1EnEfb-7ID9Xnu5rWelsW_kY63KS6YgfptdMI8nIGPG9hgsaARv4BYBMXMF-XCEQeMgoSEBtW-2kwPuWv6V_Z0AIeBD_9JzuOPLfncMaJsxrM69mEeedEJN3OALErewlq1eXBeOdRTSViQfSpGnaeOX5U6k1dIuc4jhxq");'></div>
+<div class="flex flex-col">
+<h1 class="text-base font-semibold">Partner Portal</h1>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Redington AWS</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">campaign</span>
+<p class="text-sm font-medium">Announcements</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">group</span>
+<p class="text-sm font-medium">Customers</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">receipt_long</span>
+<p class="text-sm font-medium">Billing</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">assessment</span>
+<p class="text-sm font-medium">Reports</p>
+</a>
+</nav>
+</div>
+<div class="p-4 border-t border-border-light dark:border-border-dark">
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">help</span>
+<p class="text-sm font-medium">Help</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<div class="flex flex-col flex-1 w-full overflow-y-auto">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-border-light dark:border-border-dark px-6 py-3 bg-card-light dark:bg-card-dark sticky top-0 z-10">
+<label class="flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-text-secondary-light dark:text-text-secondary-dark flex border-none bg-background-light dark:bg-background-dark items-center justify-center pl-3 rounded-l-lg">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-text-primary-light dark:text-text-primary-dark focus:outline-0 focus:ring-0 border-none bg-background-light dark:bg-background-dark h-full placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark pl-2 text-base font-normal leading-normal" placeholder="Search" value=""/>
+</div>
+</label>
+<div class="flex gap-3 items-center">
+<button class="flex items-center justify-center rounded-full h-10 w-10 hover:bg-primary/10 text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-full h-10 w-10 hover:bg-primary/10 text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors">
+<span class="material-symbols-outlined text-xl">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-6 lg:p-8">
+<div class="max-w-4xl mx-auto">
+<!-- Breadcrumbs & Back Button -->
+<div class="flex justify-between items-center mb-6">
+<div class="flex flex-wrap items-center gap-2">
+<a class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors" href="#">Dashboard</a>
+<span class="text-text-secondary-light dark:text-text-secondary-dark">/</span>
+<a class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors" href="#">Announcements</a>
+<span class="text-text-secondary-light dark:text-text-secondary-dark">/</span>
+<span class="text-sm font-medium text-text-primary-light dark:text-text-primary-dark truncate">New Security Update</span>
+</div>
+<!-- SingleButton: Back -->
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-background-light dark:bg-card-dark border border-border-light dark:border-border-dark hover:bg-primary/10 gap-2 text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+<span class="truncate">Back</span>
+</button>
+</div>
+<!-- Card -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark shadow-sm">
+<div class="p-6 sm:p-8">
+<div class="flex flex-col gap-2">
+<h2 class="text-2xl font-bold leading-tight tracking-tight text-text-primary-light dark:text-text-primary-dark">New Security Update and Protocol Enhancements</h2>
+<p class="text-sm font-normal text-text-secondary-light dark:text-text-secondary-dark">Effective: Jan 15, 2024 - Feb 28, 2024</p>
+</div>
+<div class="w-full h-px bg-border-light dark:bg-border-dark my-6"></div>
+<div class="flex flex-col gap-4 text-base leading-relaxed text-text-primary-light dark:text-text-primary-dark">
+<p>
+                                    Please be advised of an important security update scheduled for deployment across all partner accounts. This update includes several enhancements to our data protection protocols and requires your attention to ensure uninterrupted service.
+                                </p>
+<p>
+                                    We recommend reviewing the full details to understand the impact on your operations. The update will be rolled out automatically, and no immediate action is required from your side unless specified otherwise in the detailed notes. Your security and the integrity of your data are our top priorities.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

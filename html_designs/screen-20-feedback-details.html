@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Feedback Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0052CC",
+            "background-light": "#F4F5F7",
+            "background-dark": "#101b22",
+            "text-primary-light": "#172B4D",
+            "text-primary-dark": "#FFFFFF",
+            "text-secondary-light": "#6B778C",
+            "text-secondary-dark": "#B0B8C4",
+            "card-light": "#FFFFFF",
+            "card-dark": "#172B4D",
+            "border-light": "#DFE1E6",
+            "border-dark": "#3c4d69",
+            "accent": "#FFAB00",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex flex-row h-full">
+<!-- SideNavBar -->
+<aside class="w-64 flex-shrink-0 bg-card-light dark:bg-card-dark border-r border-border-light dark:border-border-dark">
+<div class="flex h-full min-h-screen flex-col justify-between p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 p-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Redington AWS Logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBzUpT0LP2DzXLrBUv5Enh42ROaivKKfUnsh1gRc_ncyqoeTuH6X0NoWKpkVWSpqEqGaPpxlNfczXI2cGoMdJZBTIQl5ekErja_oo-CEaLUqolhe5e5NNg363bZqqgqFFhfI_DGjqeXsFZpWsHGh-5xAecjmZh1d6vzcEsR7Iu7ZG_iOjIZskJo39nPnUuuIAr-eu8JYItDIdYzZdGoTmlhowNKp8dnZeBC2W5LCXxNpcNDQi8MHVUGTtJM92aNmjKd4iP5o1l58fb1");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-base font-medium leading-normal">Partner Portal</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-normal">Redington AWS</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-text-primary-light dark:text-text-primary-dark hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-text-primary-light dark:text-text-primary-dark hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark">group</span>
+<p class="text-sm font-medium leading-normal">Partners</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">chat</span>
+<p class="text-sm font-medium leading-normal">Feedback</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-text-primary-light dark:text-text-primary-dark hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark">assessment</span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-text-primary-light dark:text-text-primary-dark hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+</div>
+</div>
+</aside>
+<div class="flex-1 flex flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-10 py-3 bg-card-light dark:bg-card-dark sticky top-0 z-10">
+<div class="flex items-center gap-4 text-text-primary-light dark:text-text-primary-dark">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"></path></svg>
+</div>
+<h2 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold leading-tight tracking-[-0.015em]">Redington AWS SMB Platform</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-full size-10 bg-background-light dark:bg-background-dark text-text-primary-light dark:text-text-primary-dark hover:bg-primary/10">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-full size-10 bg-background-light dark:bg-background-dark text-text-primary-light dark:text-text-primary-dark hover:bg-primary/10">
+<span class="material-symbols-outlined text-xl">help</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCM5FhpcfBBGZFpEc0ycjGZ6psKfSML_rjoCqmv4l_gfQK0ledYp8E5hxyLjzxKeTMzNgzQo1ATIwQIC1qclxOb6x7i8g7ZsAJqmQalT3zzrxYPdT0clmpj-38UU-p5AWNPYDwNf7E2LX5WpeGy8jMMrqOlmpd-_XiY-nMVn2yyjOuggzFjo6-uGO_CbgtwfAOYAzZece47szkMOdxXSWqTIdj3V533iIgaSHveGstln8CXlEnc_WvxjmrI4JR44Nwu1OL-9Oum_Mnw");'></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-6 md:p-10">
+<div class="max-w-4xl mx-auto">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+<p class="text-text-primary-light dark:text-text-primary-dark text-3xl font-bold leading-tight tracking-tight">Feedback Details</p>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] gap-2 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+<span class="truncate">Back</span>
+</button>
+</div>
+<!-- Content Card -->
+<div class="rounded-xl shadow-sm bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark p-6 md:p-8 space-y-8">
+<!-- Rating Section -->
+<div>
+<h3 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold leading-tight tracking-[-0.015em] mb-4">Rating</h3>
+<div class="flex items-center gap-3">
+<div class="flex items-center text-accent">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-3xl text-text-secondary-light/50 dark:text-text-secondary-dark/50">star</span>
+</div>
+<span class="text-text-secondary-light dark:text-text-secondary-dark font-medium">4/5</span>
+</div>
+</div>
+<!-- Full Comment Section -->
+<div>
+<h3 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold leading-tight tracking-[-0.015em] mb-4">Full Comment</h3>
+<div class="prose prose-base text-text-secondary-light dark:text-text-secondary-dark max-w-none bg-background-light dark:bg-background-dark p-4 rounded-lg border border-border-light dark:border-border-dark">
+<p>The new partner onboarding process is much smoother than before. The dashboard is intuitive and provides all the necessary information at a glance. However, I found the reporting section a bit confusing to navigate initially. Maybe adding a short tutorial or tooltips could help new users get accustomed to it faster. Overall, a great improvement!</p>
+</div>
+</div>
+<!-- Metadata Section -->
+<div>
+<h3 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold leading-tight tracking-[-0.015em] mb-4">Submission Details</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-sm">
+<div class="flex flex-col">
+<span class="text-text-secondary-light dark:text-text-secondary-dark font-medium">Submitted By</span>
+<span class="text-text-primary-light dark:text-text-primary-dark mt-1">Jane Doe</span>
+</div>
+<div class="flex flex-col">
+<span class="text-text-secondary-light dark:text-text-secondary-dark font-medium">User Email</span>
+<span class="text-text-primary-light dark:text-text-primary-dark mt-1">jane.doe@example.com</span>
+</div>
+<div class="flex flex-col">
+<span class="text-text-secondary-light dark:text-text-secondary-dark font-medium">Date Submitted</span>
+<span class="text-text-primary-light dark:text-text-primary-dark mt-1">October 26, 2023 at 02:45 PM</span>
+</div>
+<div class="flex flex-col">
+<span class="text-text-secondary-light dark:text-text-secondary-dark font-medium">Source</span>
+<span class="text-text-primary-light dark:text-text-primary-dark mt-1">Dashboard &gt; Onboarding V2</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+</body></html>

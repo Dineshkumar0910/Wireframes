@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Redington AWS SMB Platform - Partner Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#0071c2",
+              "background-light": "#f5f7f8",
+              "background-dark": "#0f1b23",
+              "success": "#10B981",
+              "warning": "#F59E0B",
+              "error": "#EF4444",
+              "text-primary-light": "#1A1A1A",
+              "text-primary-dark": "#FFFFFF",
+              "text-secondary-light": "#6B7280",
+              "text-secondary-dark": "#94a3b8",
+              "card-light": "#FFFFFF",
+              "card-dark": "#1a2732",
+              "border-light": "#e5e7eb",
+              "border-dark": "#334155"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full flex-col">
+<div class="flex h-full w-full">
+<!-- SideNavBar -->
+<aside class="flex h-screen min-h-full w-64 flex-col justify-between bg-card-light dark:bg-card-dark p-4 border-r border-border-light dark:border-border-dark sticky top-0">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="text-primary size-8">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-base font-bold leading-normal">Redington</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-normal">Partner Portal</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">widgets</span>
+<p class="text-sm font-medium leading-normal">Offerings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">playlist_add_check</span>
+<p class="text-sm font-medium leading-normal">Publisher Requests</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<p class="text-sm font-medium leading-normal">Helpdesk</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<p class="text-sm font-medium leading-normal">Announcements</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">rate_review</span>
+<p class="text-sm font-medium leading-normal">Feedback</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">event</span>
+<p class="text-sm font-medium leading-normal">Events</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">lab_profile</span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">school</span>
+<p class="text-sm font-medium leading-normal">Knowledge Hub</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</div>
+</aside>
+<div class="flex flex-1 flex-col">
+<!-- TopNavBar -->
+<header class="flex h-16 items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-8 bg-card-light dark:bg-card-dark sticky top-0 z-10">
+<div class="flex-1">
+<h2 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold leading-tight tracking-[-0.015em]">Dashboard</h2>
+</div>
+<div class="flex flex-1 justify-end items-center gap-4">
+<label class="relative flex min-w-40 h-10 max-w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary-light dark:text-text-secondary-dark">search</span>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-primary-light dark:text-text-primary-dark focus:outline-0 focus:ring-2 focus:ring-primary border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark h-full placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark pl-10 pr-4 text-sm font-normal leading-normal" placeholder="Search..." value=""/>
+</label>
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-background-light dark:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-primary dark:hover:text-primary relative">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+<span class="absolute top-2 right-2 flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDBrMYJAVHMrk-PXJl68tkZXt_ZdSzLuzeDZWzOhhv2oujGDzj0uoAOYP-VKJizxEdZwaETC_NZVFhiZWMf9h5Rn9JNU8oSxrD-RKZkndDvLZBZ-bS8LvqYrdhXeDrLbpfLdfX_xmNjz9ysovRIvn-pEukeIhu0dABy_YS5_gY3H4m0DIAE82QsgrhKHPCZ5Xe3gfveiVxVGz6vG1Bgy64xp_AQJElm2xnEjxyyZdhtr43EVmNgcamwExdwbOQ3HuHq2_wSQNh6Xr7r");'></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-8">
+<div class="flex flex-col gap-8">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between gap-3">
+<div class="flex flex-col gap-1">
+<p class="text-text-primary-light dark:text-text-primary-dark text-3xl font-bold leading-tight tracking-tight">Welcome back, Partner Name!</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-normal leading-normal">Here's a summary of your activity.</p>
+</div>
+</div>
+<!-- Stats -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark">
+<p class="text-text-primary-light dark:text-text-primary-dark text-base font-medium leading-normal">My Active Offerings</p>
+<p class="text-text-primary-light dark:text-text-primary-dark tracking-light text-4xl font-bold leading-tight">12</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark">
+<p class="text-text-primary-light dark:text-text-primary-dark text-base font-medium leading-normal">Pending Approval Requests</p>
+<p class="text-text-primary-light dark:text-text-primary-dark tracking-light text-4xl font-bold leading-tight">3</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark">
+<p class="text-text-primary-light dark:text-text-primary-dark text-base font-medium leading-normal">Open Tickets</p>
+<p class="text-text-primary-light dark:text-text-primary-dark tracking-light text-4xl font-bold leading-tight">5</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark">
+<p class="text-text-primary-light dark:text-text-primary-dark text-base font-medium leading-normal">Feedback Received</p>
+<p class="text-text-primary-light dark:text-text-primary-dark tracking-light text-4xl font-bold leading-tight">28</p>
+</div>
+</div>
+<!-- Charts -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+<div class="flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark p-6 bg-card-light dark:bg-card-dark">
+<p class="text-text-primary-light dark:text-text-primary-dark text-lg font-semibold leading-normal">Offering Status</p>
+<div class="flex justify-center items-center h-48">
+<div class="relative w-40 h-40">
+<svg class="w-full h-full" viewbox="0 0 36 36">
+<path class="stroke-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="60, 100" stroke-width="4"></path>
+<path class="stroke-success" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="25, 100" stroke-dashoffset="-60" stroke-width="4"></path>
+<path class="stroke-warning" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="15, 100" stroke-dashoffset="-85" stroke-width="4"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center flex-col">
+<span class="text-3xl font-bold text-text-primary-light dark:text-text-primary-dark">15</span>
+<span class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Total</span>
+</div>
+</div>
+</div>
+<div class="flex justify-center gap-4 text-sm">
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-success"></span><span class="text-text-secondary-light dark:text-text-secondary-dark">Active</span></div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary"></span><span class="text-text-secondary-light dark:text-text-secondary-dark">Inactive</span></div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-warning"></span><span class="text-text-secondary-light dark:text-text-secondary-dark">Pending</span></div>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark p-6 bg-card-light dark:bg-card-dark">
+<p class="text-text-primary-light dark:text-text-primary-dark text-lg font-semibold leading-normal">Feedback Sentiment</p>
+<div class="flex flex-1 items-end gap-4 px-2">
+<div class="flex flex-col items-center gap-2 w-1/3">
+<div class="w-full bg-primary/20 rounded-t-md" style="height: 70%;"><div class="bg-success w-full h-full rounded-t-md"></div></div>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark font-medium">Positive</p>
+</div>
+<div class="flex flex-col items-center gap-2 w-1/3">
+<div class="w-full bg-primary/20 rounded-t-md" style="height: 10%;"><div class="bg-primary w-full h-full rounded-t-md"></div></div>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark font-medium">Neutral</p>
+</div>
+<div class="flex flex-col items-center gap-2 w-1/3">
+<div class="w-full bg-primary/20 rounded-t-md" style="height: 20%;"><div class="bg-error w-full h-full rounded-t-md"></div></div>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark font-medium">Negative</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark p-6 bg-card-light dark:bg-card-dark">
+<p class="text-text-primary-light dark:text-text-primary-dark text-lg font-semibold leading-normal">Tickets by Status</p>
+<div class="flex justify-center items-center h-48">
+<div class="relative w-40 h-40">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-warning" cx="18" cy="18" fill="none" r="15.9155" stroke-dasharray="50, 100" stroke-width="4"></circle>
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="15.9155" stroke-dasharray="30, 100" stroke-dashoffset="-50" stroke-width="4"></circle>
+<circle class="stroke-success" cx="18" cy="18" fill="none" r="15.9155" stroke-dasharray="20, 100" stroke-dashoffset="-80" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center flex-col">
+<span class="text-3xl font-bold text-text-primary-light dark:text-text-primary-dark">10</span>
+<span class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Total</span>
+</div>
+</div>
+</div>
+<div class="flex justify-center gap-4 text-sm">
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-warning"></span><span class="text-text-secondary-light dark:text-text-secondary-dark">Open</span></div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary"></span><span class="text-text-secondary-light dark:text-text-secondary-dark">In Progress</span></div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-success"></span><span class="text-text-secondary-light dark:text-text-secondary-dark">Resolved</span></div>
+</div>
+</div>
+</div>
+<!-- Lower Widgets -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark p-6 bg-card-light dark:bg-card-dark">
+<h3 class="text-lg font-semibold text-text-primary-light dark:text-text-primary-dark">Offerings Overview</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="text-xs text-text-secondary-light dark:text-text-secondary-dark uppercase bg-background-light dark:bg-background-dark">
+<tr>
+<th class="px-4 py-3" scope="col">Offering Name</th>
+<th class="px-4 py-3" scope="col">Status</th>
+<th class="px-4 py-3" scope="col">Date</th>
+<th class="px-4 py-3 text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark">
+<tr class="text-text-primary-light dark:text-text-primary-dark">
+<td class="px-4 py-3 font-medium">Cloud Backup Solution</td>
+<td class="px-4 py-3"><span class="inline-flex items-center bg-success/20 text-success text-xs font-medium px-2.5 py-0.5 rounded-full">Active</span></td>
+<td class="px-4 py-3 text-text-secondary-light dark:text-text-secondary-dark">2023-10-26</td>
+<td class="px-4 py-3 text-right"><a class="font-medium text-primary hover:underline" href="#">View</a></td>
+</tr>
+<tr class="text-text-primary-light dark:text-text-primary-dark">
+<td class="px-4 py-3 font-medium">Managed Kubernetes Service</td>
+<td class="px-4 py-3"><span class="inline-flex items-center bg-warning/20 text-warning text-xs font-medium px-2.5 py-0.5 rounded-full">Pending</span></td>
+<td class="px-4 py-3 text-text-secondary-light dark:text-text-secondary-dark">2023-10-24</td>
+<td class="px-4 py-3 text-right"><a class="font-medium text-primary hover:underline" href="#">View</a></td>
+</tr>
+<tr class="text-text-primary-light dark:text-text-primary-dark">
+<td class="px-4 py-3 font-medium">AI-Powered Analytics Platform</td>
+<td class="px-4 py-3"><span class="inline-flex items-center bg-success/20 text-success text-xs font-medium px-2.5 py-0.5 rounded-full">Active</span></td>
+<td class="px-4 py-3 text-text-secondary-light dark:text-text-secondary-dark">2023-10-22</td>
+<td class="px-4 py-3 text-right"><a class="font-medium text-primary hover:underline" href="#">View</a></td>
+</tr>
+<tr class="text-text-primary-light dark:text-text-primary-dark">
+<td class="px-4 py-3 font-medium">Serverless API Gateway</td>
+<td class="px-4 py-3"><span class="inline-flex items-center bg-error/20 text-error text-xs font-medium px-2.5 py-0.5 rounded-full">Inactive</span></td>
+<td class="px-4 py-3 text-text-secondary-light dark:text-text-secondary-dark">2023-10-20</td>
+<td class="px-4 py-3 text-right"><a class="font-medium text-primary hover:underline" href="#">View</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark p-6 bg-card-light dark:bg-card-dark">
+<h3 class="text-lg font-semibold text-text-primary-light dark:text-text-primary-dark">Announcements</h3>
+<ul class="space-y-4">
+<li class="flex flex-col">
+<a class="font-medium text-text-primary-light dark:text-text-primary-dark hover:text-primary dark:hover:text-primary" href="#">New Security Compliance Update</a>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark">October 25, 2023</span>
+</li>
+<li class="flex flex-col">
+<a class="font-medium text-text-primary-light dark:text-text-primary-dark hover:text-primary dark:hover:text-primary" href="#">Upcoming Webinar: Mastering AWS Cost Optimization</a>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark">October 20, 2023</span>
+</li>
+<li class="flex flex-col">
+<a class="font-medium text-text-primary-light dark:text-text-primary-dark hover:text-primary dark:hover:text-primary" href="#">Q4 Partner Program Incentives</a>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark">October 15, 2023</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+</body></html>

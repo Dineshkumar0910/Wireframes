@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ticket #12345: Issue with S3 Bucket Access</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF9900", // AWS Orange
+                        "secondary": "#232F3E", // AWS Dark Blue/Gray
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#101b22",
+                        "neutral-text-light": "#546e7a",
+                        "neutral-text-dark": "#90a4ae",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1a2833",
+                        "border-light": "#e0e0e0",
+                        "border-dark": "#37474f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex h-screen w-64 flex-col justify-between bg-card-light dark:bg-card-dark p-4 border-r border-border-light dark:border-border-dark sticky top-0">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-2 px-2">
+<div class="size-8 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
+</svg>
+</div>
+<h2 class="text-secondary dark:text-white text-lg font-bold">Redington AWS</h2>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-white/80 hover:bg-black/5 dark:hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+<p class="text-sm font-medium">Tickets</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-white/80 hover:bg-black/5 dark:hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium">Users</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-white/80 hover:bg-black/5 dark:hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">toggle_on</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBx8rn2rFNIExf101D1WZNQjWBnGf4rx2GGYMUBV6K8RLIswA95-EjJZvc7vb3o-UlKj3mXHIRMI3zMRkfXIrA1hNSv9zQ4F_SBPYOlsD-BzqvTQrkuBaJusA2omdJR8ZBidlfW1UyCLAeBZbas7ZNxGAv8uid8NI50BV3PHUmxqRw2XRnU12UP7jFkhYqePbDj3e8t_5XKPLY-JW7EvKo73ucvLZ41QVVzIw_CDu842-M7-LwMeAMP0thTscDUzsUYy4RGUF9BmJhP");'></div>
+<div class="flex flex-col">
+<h1 class="text-secondary dark:text-white text-sm font-medium">Partner Account</h1>
+<p class="text-neutral-text-light dark:text-neutral-text-dark text-xs">Publisher</p>
+</div>
+</div>
+</aside>
+<div class="flex-1">
+<!-- TopNavBar -->
+<header class="flex items-center justify-end whitespace-nowrap bg-card-light dark:bg-card-dark border-b border-border-light dark:border-border-dark px-6 py-3 sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center rounded-full h-10 w-10 text-secondary dark:text-white/80 hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-full h-10 w-10 text-secondary dark:text-white/80 hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBVrHGbd80KFuiK5Ihfg7HltanSvL99peWwXCNAdKGzCbe-d-6Be4EP6TtFzs7yXCszEMmmi7svRNHv85eW4dcYcbn1CeBHn0eXi-h-bpp1Z7qFGZM4LAS-60d2uSULW538HhEzHsvji3li3hVUxbe_FCkHuzbN1uxhVnUjk47zWGy7ZR6p9AcGMbnCIujPcj3DNS4Uc-Oss9fk10HR-F5Kd3wu0Kc9Jf1u3KHwXxfZ7YRar1T2HVl4EidPlK9koALpQ5YoY8DNy3Co");'></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="p-6 lg:p-8">
+<div class="max-w-4xl mx-auto flex flex-col gap-6">
+<!-- Breadcrumbs & Page Heading -->
+<div class="flex flex-col gap-4">
+<div class="flex flex-wrap gap-2">
+<a class="text-neutral-text-light dark:text-neutral-text-dark text-sm font-medium hover:underline" href="#">Helpdesk</a>
+<span class="text-neutral-text-light dark:text-neutral-text-dark text-sm font-medium">/</span>
+<a class="text-neutral-text-light dark:text-neutral-text-dark text-sm font-medium hover:underline" href="#">Tickets</a>
+<span class="text-neutral-text-light dark:text-neutral-text-dark text-sm font-medium">/</span>
+<span class="text-secondary dark:text-white text-sm font-medium">Ticket #12345</span>
+</div>
+<div class="flex flex-wrap justify-between gap-4 items-start">
+<div class="flex flex-col gap-2">
+<h1 class="text-secondary dark:text-white text-3xl font-bold tracking-tight">Ticket #12345: Issue with S3 Bucket Access</h1>
+<p class="text-neutral-text-light dark:text-neutral-text-dark text-base">Here you can find all the details and conversation regarding your support ticket.</p>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-secondary text-white gap-2 text-sm font-medium min-w-0 px-4 hover:opacity-90 transition-opacity">Back</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-primary text-secondary gap-2 text-sm font-bold min-w-0 px-4 hover:opacity-90 transition-opacity">Add Comment</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-red-600 text-white gap-2 text-sm font-medium min-w-0 px-4 hover:opacity-90 transition-opacity">Close Ticket</button>
+</div>
+</div>
+</div>
+<!-- Ticket Summary Card -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark shadow-sm">
+<div class="p-6 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6">
+<div class="flex flex-col gap-1">
+<p class="text-neutral-text-light dark:text-neutral-text-dark text-sm">Status</p>
+<div class="inline-flex items-center gap-1.5 rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-0.5 text-xs font-medium text-green-800 dark:text-green-300 w-fit">
+<span class="size-1.5 rounded-full bg-green-500"></span> Open
+                                </div>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-neutral-text-light dark:text-neutral-text-dark text-sm">Priority</p>
+<div class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-0.5 text-xs font-medium text-red-800 dark:text-red-300 w-fit">
+                                    High
+                                </div>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-neutral-text-light dark:text-neutral-text-dark text-sm">Creation Date</p>
+<p class="text-secondary dark:text-white text-sm">Oct 26, 2023</p>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-neutral-text-light dark:text-neutral-text-dark text-sm">Last Updated</p>
+<p class="text-secondary dark:text-white text-sm">Oct 27, 2023</p>
+</div>
+</div>
+</div>
+<!-- Conversation Thread -->
+<div class="flex flex-col gap-6">
+<!-- Support Agent Message -->
+<div class="flex gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 flex-shrink-0" data-alt="Support agent avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBcsPKPAwI44CJ7KiwE3gc8I6othLj0ZZAmCqrJnBwQOyjp1g_ZmdA5gXlUehpkVaND2svqEw4VauQGnSsFgZ-Df0QpU9tIqL48tSx12e335s0ad_fD2QIO590gi2tiBS5ZWOyKZmsMHJ48dpSP2qiPsPRN5xkrvkEISzFsDLgyTp7CI6aQGTP2No2DbZXNN6nAF4dtRLlRgjHxf2EyM41r8V2mkwYVfxD2GGMryuVLwHazC4kaVGKVk0OwXACA9cqIPtfu5l5spf20");'></div>
+<div class="flex flex-col gap-1.5 w-full">
+<div class="flex items-center gap-2">
+<p class="text-secondary dark:text-white font-medium text-sm">Jane Doe (Support Agent)</p>
+<p class="text-neutral-text-light dark:text-neutral-text-dark text-xs">Oct 27, 2023, 10:45 AM</p>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-4 rounded-xl rounded-tl-none border border-border-light dark:border-border-dark text-secondary dark:text-white/90 text-sm leading-relaxed">
+<p>Hello,</p><br/>
+<p>Thank you for reaching out. Could you please provide the full ARN for the S3 bucket in question, as well as the IAM policy you are using? This will help us diagnose the access issue more effectively.</p>
+<p>Best regards,<br/>Jane</p>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex gap-4 flex-row-reverse">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 flex-shrink-0" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuADM6-wovt7EPctM8lfJn3hVpkyk8X9ExT9UF2g4j5BYqCwd2JHJ3zZFQD_XIUPCo_xXQnzMubooF-lHOM_y1wtvhn-AN2fZdO9fZA9jzsXzJ2rLRtWc-t59geUIx-cL3oatsCcfvwK1P80041jUCinAxdCz3156CxVHTnXNnoLCxPbUdhqrJycwgkm72NKZszOd7lpL9fvMvd3698ygxFy2CBUCb-RMEsFKuDid24JtizglVegOtc43KPS0oek46CkMdtT-6DZylN-");'></div>
+<div class="flex flex-col gap-1.5 items-end w-full">
+<div class="flex items-center gap-2">
+<p class="text-secondary dark:text-white font-medium text-sm">John Smith (You)</p>
+<p class="text-neutral-text-light dark:text-neutral-text-dark text-xs">Oct 26, 2023, 03:12 PM</p>
+</div>
+<div class="bg-primary/20 p-4 rounded-xl rounded-tr-none text-secondary dark:text-white/90 text-sm leading-relaxed w-full">
+<p>Hi, I'm having trouble accessing one of my S3 buckets. I keep getting an "Access Denied" error, even though I believe the permissions are set correctly. I've attached a screenshot of the error message.</p>
+</div>
+<!-- Attachment Component -->
+<div class="bg-card-light dark:bg-card-dark p-3 rounded-lg border border-border-light dark:border-border-dark flex items-center gap-3 w-fit mt-2">
+<div class="flex items-center justify-center size-8 bg-red-100 dark:bg-red-900/50 rounded-lg">
+<span class="material-symbols-outlined text-red-600 dark:text-red-300 text-base">picture_as_pdf</span>
+</div>
+<div class="flex flex-col">
+<a class="text-sm font-medium text-secondary dark:text-white hover:underline" href="#">error_screenshot.png</a>
+<p class="text-xs text-neutral-text-light dark:text-neutral-text-dark">1.2 MB</p>
+</div>
+<a class="ml-4 text-neutral-text-light dark:text-neutral-text-dark hover:text-secondary dark:hover:text-white" href="#">
+<span class="material-symbols-outlined text-lg">download</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Comment Input Card -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark shadow-sm p-6 flex flex-col gap-4">
+<h3 class="text-secondary dark:text-white text-lg font-semibold">Add a comment</h3>
+<div class="flex flex-col gap-4">
+<textarea class="w-full rounded-lg border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-secondary dark:text-white focus:ring-primary focus:border-primary" placeholder="Type your message here..." rows="4"></textarea>
+<div class="flex justify-between items-center">
+<button class="flex items-center gap-2 text-sm text-neutral-text-light dark:text-neutral-text-dark font-medium hover:text-secondary dark:hover:text-white">
+<span class="material-symbols-outlined text-lg">attach_file</span>
+                                    Attach File
+                                </button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-primary text-secondary gap-2 text-sm font-bold min-w-0 px-6 hover:opacity-90 transition-opacity">
+                                    Submit
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

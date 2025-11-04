@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Publisher Request Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0a6fb8",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101a22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex sticky top-0 h-screen w-64 flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4">
+<div class="flex flex-col gap-4">
+<div class="flex gap-3 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Redington AWS logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBe7R_ROz94bjmhE9VqFqzU-7fqT6stJvk5mcXc_RNDm6B6BRTXF4mJHdmXf-4-aDCYsSDGW_YpM3Gqjm5KpfogKU4v2vUyZSqMwOII3No1xjZipqN7O4QS9KGP5pw4k9bFaGiRj9EDO3zydsICPsefY-scgR6BCsoiDjl9aXKrgi1hZm0I9uD52EZjhb5_NVBc6rla5EMMvDHNhzgwkSBb_d4uR9rDDaca3je4bYC2slsgpDM1GV3GM5lRnDO4kypQzJD7uopIBDwP");'></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-medium leading-normal">Redington AWS</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">SMB Platform</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder</span>
+<p class="text-sm font-medium leading-normal">Requests</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium leading-normal">Publishers</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<p class="text-sm font-medium leading-normal">Analytics</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-4 mt-auto">
+<button class="flex min-w-[84px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">New Request</span>
+</button>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<p class="text-sm font-medium leading-normal">Support</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium leading-normal">Logout</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<div class="flex-1 flex flex-col">
+<!-- TopNavBar -->
+<header class="flex sticky top-0 items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-10 py-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm">
+<div class="flex items-center gap-8">
+<label class="flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-slate-500 dark:text-slate-400 flex bg-slate-100 dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-slate-100 dark:bg-slate-800 h-full placeholder:text-slate-500 dark:placeholder:text-slate-400 px-4 rounded-l-none pl-2 text-base font-normal leading-normal" placeholder="Search..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-4">
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white gap-2 text-sm font-bold leading-normal min-w-0 px-2.5">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white gap-2 text-sm font-bold leading-normal min-w-0 px-2.5">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPwrwOMyYXbaDrOa7Vg3RAbHjglwWdkVMGf8hqHHCRPbJYWI9HHWlbOVqXI1IkId2nTsvxW0wA7zPP-uZGyWTJIIYNE9DnoBlD2iyqL9GRaptm7ui_j6yTzC9gJu1Bj8E7vhY_u1jgu8au274paiHZY0mUl39JAIHSNVbi6rxcVvadMfvgKZOZW2Np4t7YKtnBwVVyhiiwbmmXHvp9UBPtK3aeKqlo1bKEpSvOtrjSotDyGsveOaGxc0Lmp7cBvu8Za0OdQEQPJBix");'></div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-8">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Breadcrumbs & Page Heading -->
+<div class="flex flex-col gap-4">
+<div class="flex flex-wrap items-center gap-2">
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal" href="#">Home</a>
+<span class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal">/</span>
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal" href="#">Requests</a>
+<span class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal">/</span>
+<span class="text-slate-900 dark:text-white text-sm font-medium leading-normal">REQ-12345</span>
+</div>
+<div class="flex flex-wrap justify-between gap-4 items-center">
+<div class="flex min-w-72 flex-col gap-2">
+<h1 class="text-slate-900 dark:text-white text-3xl font-bold leading-tight tracking-tight">Request #REQ-12345</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal leading-normal">Details for the publisher onboarding request from 'Innovate Solutions Inc.'</p>
+</div>
+<div class="flex gap-3">
+<a class="flex items-center gap-2 min-w-[84px] max-w-[480px] cursor-pointer justify-center overflow-hidden rounded-lg h-10 px-4 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-bold leading-normal tracking-[0.015em]" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">arrow_back</span>
+<span class="truncate">Back</span>
+</a>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Edit Info</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column -->
+<div class="lg:col-span-2 flex flex-col gap-8">
+<!-- Request Information Card -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight">Request Information</h2>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Request ID</p>
+<p class="text-base text-slate-800 dark:text-slate-200">REQ-12345</p>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Submission Date</p>
+<p class="text-base text-slate-800 dark:text-slate-200">2023-10-26</p>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Publisher Name</p>
+<p class="text-base text-slate-800 dark:text-slate-200">Innovate Solutions Inc.</p>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Contact Person</p>
+<p class="text-base text-slate-800 dark:text-slate-200">Jane Doe</p>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Contact Email</p>
+<p class="text-base text-slate-800 dark:text-slate-200">jane.doe@innovate.com</p>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Contact Phone</p>
+<p class="text-base text-slate-800 dark:text-slate-200">+1 (555) 123-4567</p>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Business Address</p>
+<p class="text-base text-slate-800 dark:text-slate-200">123 Tech Lane, Silicon Valley, CA 94000</p>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">AWS Account ID</p>
+<p class="text-base text-slate-800 dark:text-slate-200">1234-5678-9012</p>
+</div>
+</div>
+</div>
+<!-- Documents Card -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight">Documents</h2>
+</div>
+<div class="p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-red-500">picture_as_pdf</span>
+<span class="text-sm font-medium text-slate-800 dark:text-slate-200">Business_License.pdf</span>
+</div>
+<a class="text-primary hover:underline text-sm font-bold" href="#">Download</a>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-500">description</span>
+<span class="text-sm font-medium text-slate-800 dark:text-slate-200">Partnership_Agreement.docx</span>
+</div>
+<a class="text-primary hover:underline text-sm font-bold" href="#">Download</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column -->
+<div class="lg:col-span-1 flex flex-col gap-8">
+<!-- Status Timeline Card -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight">Status Timeline</h2>
+</div>
+<div class="p-6">
+<ol class="relative border-s border-slate-200 dark:border-slate-700 space-y-8">
+<li class="ms-6">
+<span class="absolute flex items-center justify-center w-6 h-6 bg-green-100 rounded-full -start-3 ring-8 ring-white dark:ring-slate-900 dark:bg-green-900">
+<span class="material-symbols-outlined text-green-600 dark:text-green-300" style="font-size: 16px;">check</span>
+</span>
+<h3 class="flex items-center mb-1 text-base font-semibold text-slate-900 dark:text-white">Approved</h3>
+<time class="block mb-2 text-sm font-normal leading-none text-slate-400 dark:text-slate-500">October 28th, 2023 at 10:05 AM</time>
+</li>
+<li class="ms-6">
+<span class="absolute flex items-center justify-center w-6 h-6 bg-amber-100 rounded-full -start-3 ring-8 ring-white dark:ring-slate-900 dark:bg-amber-900">
+<span class="material-symbols-outlined text-amber-600 dark:text-amber-300" style="font-size: 16px;">hourglass_top</span>
+</span>
+<h3 class="mb-1 text-base font-semibold text-slate-900 dark:text-white">In Review</h3>
+<time class="block mb-2 text-sm font-normal leading-none text-slate-400 dark:text-slate-500">October 27th, 2023 at 02:30 PM</time>
+</li>
+<li class="ms-6">
+<span class="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -start-3 ring-8 ring-white dark:ring-slate-900 dark:bg-blue-900">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-300" style="font-size: 16px;">inventory</span>
+</span>
+<h3 class="mb-1 text-base font-semibold text-slate-900 dark:text-white">Submitted</h3>
+<time class="block mb-2 text-sm font-normal leading-none text-slate-400 dark:text-slate-500">October 26th, 2023 at 09:15 AM</time>
+</li>
+</ol>
+</div>
+</div>
+<!-- Comments Card -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight">Comments &amp; History</h2>
+</div>
+<div class="p-6 space-y-6">
+<div class="flex gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="Admin avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD-mYhHUMK1nTO1apaSlNMoJZB1vhCLmSSO8duH88ZPjcpcoD4zPQq9r6GXgPUsYSM68gb-o9KtVvpgOKULZE7d1z73CQjQFJ-sxkFFeLrZpiVulMOnF1Sw7ulsbHIu5PS6CoBvCTeZjdtO-TnYiuQnWfa43Manb5oGz5w6E_2L0LT5Yk78IZfikQ0vBYAsLyw7bWrLmJGLnmZPV83FbeBCccK-DZh8iequRXR-p6cLelzIwePqgc2RHc-MQUYxlJs1vWjEyr8MYyvi");'></div>
+<div class="flex-1">
+<p class="text-sm font-bold text-slate-800 dark:text-slate-200">Admin User</p>
+<p class="text-sm text-slate-600 dark:text-slate-300 mt-1">All documents verified. Moving to final approval.</p>
+<p class="text-xs text-slate-400 dark:text-slate-500 mt-2">October 28th, 2023 at 10:04 AM</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="Jane Doe avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBO1rAiiuhRn2X6-TAZvFHFV8QB3Hm1Vv8nnhdEN-uEJB8BrmEnVDuu4H1uRoTV7aq8BiCanwUG_gxjW_ElEyI3vmRMk-L-UaVcu9fLu2e95WqqQ79G_EguBo1if_hCDEVkuClu12GjGTSsjCH_8hbu5yOZ36bPVsRXGYUNia5_2zwNbUJSRoL98V4yY0TA62YMEMHXUEpEXGQzE8Z7cDC9nFqkP0VcdhHDy_rSpYosHMVDs0BSBpiEFc9WlUDDnp5jdqS20vxpw8SK");'></div>
+<div class="flex-1">
+<p class="text-sm font-bold text-slate-800 dark:text-slate-200">Jane Doe</p>
+<p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Uploaded the Partnership Agreement as requested.</p>
+<p class="text-xs text-slate-400 dark:text-slate-500 mt-2">October 27th, 2023 at 01:10 PM</p>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+<textarea class="form-textarea w-full rounded-lg border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-primary focus:ring-primary" placeholder="Add a comment..." rows="3"></textarea>
+<button class="mt-3 flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Submit</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

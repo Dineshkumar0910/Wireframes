@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Events - Partner Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b84da",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101b22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex-shrink-0 w-64 bg-white dark:bg-background-dark dark:border-r dark:border-slate-800 p-4 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-8">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Redington AWS logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBNwg5gDPzt2nwaAaoQyEbVY6DlmEEWZG0EyZnZdF5GT7GPzjLlhNR172OMCXyfHOuyl6BbhTuaycUNRFo3Rr_EoB0C13kOTd7e5UwphgyINDk5qShvwBl-9mum46UcprPM9op3cT2YqPFNhqmwWNK3kg2g7m8b5nb4EVTlKNtcsUDzgoeYC4jsvzyVWsbt0d8xh9aRSeTjsfhQ0TNNn9a1Fa_rqzZibVS7aVQHkPphQuSqqeF9HZioRdVgcOPWeBhMeP9_B114Vn6-");'></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-slate-100 text-base font-semibold leading-normal">Partner Portal</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Redington AWS</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:bg-primary/20" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event</span>
+<p class="text-sm font-medium leading-normal">Events</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300" href="#">
+<span class="material-symbols-outlined">source</span>
+<p class="text-sm font-medium leading-normal">Resources</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<p class="text-sm font-medium leading-normal">Analytics</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300" href="#">
+<span class="material-symbols-outlined">help</span>
+<p class="text-sm font-medium leading-normal">Support</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300" href="#">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium leading-normal">Log out</p>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-10 py-4 bg-white dark:bg-background-dark sticky top-0 z-10">
+<div class="flex items-center gap-4 text-slate-900 dark:text-slate-100">
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Events</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDMzeCnRSYq0NpJ5Ctl3ab9iXQmAC96uccLGTBORVAmPjBJtdBms4olTz5Ccx27d77ROYrlotUfZdHls7_CO1a-xPXYlMqjGC1QYmBO_mnjaPWfhP3KIbTYlcp68PY6Njk17WJNvtldQ_H-qKrxU2q6OZ9QHJnupugPfp6H-X18Obd63cz0JRysErCsIMhNqt8sCBixJfjmKXjNvHo0GJcuIVLo2ujR9EcYIrt4RtD3U2nSwPUoBcFZDU6CON8zI7g_RBxIDsZeqDcZ");'></div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 p-10">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 mb-6">
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal hover:text-primary" href="#">Dashboard</a>
+<span class="text-slate-400 dark:text-slate-500 text-sm font-medium leading-normal">/</span>
+<span class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">Events</span>
+</div>
+<!-- Main Content Card -->
+<div class="bg-white dark:bg-slate-900/70 rounded-xl shadow-sm">
+<!-- Card Header -->
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-semibold leading-tight">Upcoming Events</h2>
+<button class="flex items-center justify-center rounded-lg h-10 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 gap-2 text-sm font-medium leading-normal px-4 hover:bg-slate-200 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-base">download</span>
+                             Export CSV
+                         </button>
+</div>
+<!-- Toolbar: Search & Filters -->
+<div class="p-6 flex flex-col md:flex-row gap-4">
+<div class="relative flex-grow">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-slate-100 dark:bg-slate-800 border-transparent rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 text-sm" placeholder="Search by event name..." type="text"/>
+</div>
+<div class="flex gap-4">
+<select class="h-10 bg-slate-100 dark:bg-slate-800 border-transparent rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-slate-800 dark:text-slate-200 text-sm w-full md:w-48">
+<option>All Types</option>
+<option>Webinar</option>
+<option>In-Person Seminar</option>
+<option>Workshop</option>
+</select>
+<select class="h-10 bg-slate-100 dark:bg-slate-800 border-transparent rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-slate-800 dark:text-slate-200 text-sm w-full md:w-48">
+<option>All Statuses</option>
+<option>Registered</option>
+<option>Not Registered</option>
+</select>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left text-slate-500 dark:text-slate-400">
+<thead class="text-xs text-slate-700 dark:text-slate-300 uppercase bg-slate-50 dark:bg-slate-800">
+<tr>
+<th class="px-6 py-3 font-semibold" scope="col">
+<div class="flex items-center gap-1 cursor-pointer">Event Name <span class="material-symbols-outlined text-base">unfold_more</span></div>
+</th>
+<th class="px-6 py-3 font-semibold" scope="col">
+<div class="flex items-center gap-1 cursor-pointer">Date <span class="material-symbols-outlined text-base">unfold_more</span></div>
+</th>
+<th class="px-6 py-3 font-semibold" scope="col">
+<div class="flex items-center gap-1 cursor-pointer">Type <span class="material-symbols-outlined text-base">unfold_more</span></div>
+</th>
+<th class="px-6 py-3 font-semibold" scope="col">
+<div class="flex items-center gap-1 cursor-pointer">Registration Status</div>
+</th>
+<th class="px-6 py-3 font-semibold text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-white dark:bg-slate-900/70 border-b dark:border-slate-800">
+<th class="px-6 py-4 font-medium text-slate-900 dark:text-white whitespace-nowrap" scope="row">AWS re:Invent 2024 Recap</th>
+<td class="px-6 py-4">Oct 28, 2024</td>
+<td class="px-6 py-4">Webinar</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">Registered</span>
+</td>
+<td class="px-6 py-4 text-right space-x-2">
+<button class="font-medium text-primary hover:underline">View Details</button>
+<button class="text-white bg-primary hover:bg-primary/90 focus:ring-4 focus:ring-primary/50 font-medium rounded-lg text-xs px-4 py-2">Register</button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-slate-900/70 border-b dark:border-slate-800">
+<th class="px-6 py-4 font-medium text-slate-900 dark:text-white whitespace-nowrap" scope="row">SMB Cloud Migration Workshop</th>
+<td class="px-6 py-4">Nov 15, 2024</td>
+<td class="px-6 py-4">Workshop</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-300">Not Registered</span>
+</td>
+<td class="px-6 py-4 text-right space-x-2">
+<button class="font-medium text-primary hover:underline">View Details</button>
+<button class="text-white bg-primary hover:bg-primary/90 focus:ring-4 focus:ring-primary/50 font-medium rounded-lg text-xs px-4 py-2">Register</button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-slate-900/70 border-b dark:border-slate-800">
+<th class="px-6 py-4 font-medium text-slate-900 dark:text-white whitespace-nowrap" scope="row">Cybersecurity for Small Business</th>
+<td class="px-6 py-4">Dec 02, 2024</td>
+<td class="px-6 py-4">In-Person Seminar</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-300">Not Registered</span>
+</td>
+<td class="px-6 py-4 text-right space-x-2">
+<button class="font-medium text-primary hover:underline">View Details</button>
+<button class="text-white bg-primary hover:bg-primary/90 focus:ring-4 focus:ring-primary/50 font-medium rounded-lg text-xs px-4 py-2">Register</button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-slate-900/70 border-b dark:border-slate-800">
+<th class="px-6 py-4 font-medium text-slate-900 dark:text-white whitespace-nowrap" scope="row">Intro to Amazon Bedrock</th>
+<td class="px-6 py-4">Dec 18, 2024</td>
+<td class="px-6 py-4">Webinar</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">Registered</span>
+</td>
+<td class="px-6 py-4 text-right space-x-2">
+<button class="font-medium text-primary hover:underline">View Details</button>
+<button class="text-white bg-primary hover:bg-primary/90 focus:ring-4 focus:ring-primary/50 font-medium rounded-lg text-xs px-4 py-2">Register</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 flex items-center justify-between border-t border-slate-200 dark:border-slate-800">
+<span class="text-sm font-normal text-slate-500 dark:text-slate-400">
+                            Showing <span class="font-semibold text-slate-900 dark:text-white">1-4</span> of <span class="font-semibold text-slate-900 dark:text-white">12</span>
+</span>
+<div class="inline-flex items-center -space-x-px">
+<a class="px-3 py-2 ml-0 leading-tight text-slate-500 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-l-lg hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-700 dark:hover:text-white" href="#">Previous</a>
+<a class="px-3 py-2 leading-tight text-slate-500 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-700 dark:hover:text-white" href="#">1</a>
+<a class="px-3 py-2 leading-tight text-primary bg-primary/10 border border-primary hover:bg-primary/20 hover:text-primary/80 dark:border-primary dark:bg-primary/20 dark:text-white" href="#">2</a>
+<a class="px-3 py-2 leading-tight text-slate-500 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-700 dark:hover:text-white" href="#">3</a>
+<a class="px-3 py-2 leading-tight text-slate-500 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-r-lg hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-700 dark:hover:text-white" href="#">Next</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Knowledge Hub Article - Redington AWS SMB Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0b84da",
+            "background-light": "#f5f7f8",
+            "background-dark": "#101b22",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d161c] dark:text-slate-200">
+<div class="relative flex min-h-screen w-full flex-col">
+<div class="flex h-full flex-1">
+<!-- SideNavBar -->
+<aside class="flex w-64 flex-col gap-4 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark p-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Partner Inc. company logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAGomKvGTI-7eIiK2Yoik9zMEMQ4FnxmYGCUiUQ9SiAgaeiNa6Y67MSH0GNSF2G9rWBWXBLz5TFYDBAaeC-kIdr4aUt03w_S3--bdixrGSRCmZI_MbzQcyqX5HnTgWcqwW20D-xLF0InVqp5DsvjKTKj0txBDsdVNXUC60gelItdZLfhQaxsCROei56y4GMT09rbsGoVrrlAkFgaa7x68-D9fqHnWfuNvnBqBj51OS7_KvY5m6p_kfC7LXrh99GMDpwDbPaT6bHlexs");'></div>
+<div class="flex flex-col">
+<h1 class="text-[#0d161c] dark:text-slate-50 text-base font-medium leading-normal">Partner Inc.</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">SMB Platform</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#0d161c] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#0d161c] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-xl">emoji_events</span>
+<p class="text-sm font-medium leading-normal">Leads</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:bg-primary/20 dark:text-white" href="#">
+<span class="material-symbols-outlined text-xl !font-bold" style="font-variation-settings: 'FILL' 1;">info</span>
+<p class="text-sm font-medium leading-normal">Knowledge Hub</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#0d161c] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-xl">article</span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#0d161c] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+</aside>
+<div class="flex flex-1 flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-6 py-3">
+<div class="flex items-center gap-4 text-[#0d161c] dark:text-slate-50">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#0d161c] dark:text-slate-50 text-lg font-bold leading-tight tracking-[-0.015em]">Redington</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Create New</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-slate-100 dark:bg-slate-800 text-[#0d161c] dark:text-slate-200 gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-slate-100 dark:bg-slate-800 text-[#0d161c] dark:text-slate-200 gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined text-xl">help</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCdUWEH2AObn7mj-CpbxjGocF-f9n55mhMMcjBFdSEqyPIPxk5GgmSvCQMgSVTv_rOSPannw9LY5Empnrs6Euo_iRS6awdHzbVfvaS0ZBCjsxZ7LyyL8Ss7xvI8l8gSMHhD6GYlPBcJvkostVlJYgyTDDiEegLvlBtBOz2fvXbzaFGfFGUNP9DRKT9Ed6a6T9Pegv9H-_AmFXqsQSSmOMtJ-4u9GifImSFv2B431e1O-phh5pnp7ljHqWAbHnh-ENdTFvMZ8XxLJWdU");'></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-6 lg:p-8 bg-background-light dark:bg-background-dark">
+<div class="mx-auto max-w-4xl">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 mb-4">
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary" href="#">Home</a>
+<span class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal">/</span>
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary" href="#">Knowledge Hub</a>
+<span class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal">/</span>
+<span class="text-[#0d161c] dark:text-slate-200 text-sm font-medium leading-normal truncate">Optimizing AWS S3 Costs...</span>
+</div>
+<!-- Back Button -->
+<div class="flex mb-6">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-white dark:bg-slate-800 text-[#0d161c] dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 gap-2 pl-3 text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+<span class="truncate">Back to Knowledge Hub</span>
+</button>
+</div>
+<!-- Article Card -->
+<div class="flex flex-col items-stretch justify-start rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm bg-white dark:bg-slate-900 overflow-hidden">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Abstract gradient representing AWS technology" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCNZpIK-BmAHZym1Ta4mMCjxjx8Kqh7Xwq6G6beStT3rdvFR5CGB-kh3TEl6nrT5cfj_OJjsOcpM95AYQX3xARHkeFK2jkENq8PquSJiMsi3qQfEFEZDx-iqFBIUB1K6k2H81tPQSv6MaNf1w18SVhymwZtz2ig75cxzK6ouR7g_u-2zTW0MyM6TyTxWS8Ji79tWuRW7vD_xgAfEI9t3PsZfw1Ao7wANxAHGY4qUSgt8cot6Ky5w8AS2CEnoIsIrbUh7gfJMfGPc4yq");'></div>
+<div class="flex w-full grow flex-col items-stretch justify-center gap-6 p-6 md:p-8">
+<div class="flex flex-col gap-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Published on Jan 15, 2024 • 8 min read</p>
+<h1 class="text-[#0d161c] dark:text-slate-50 text-3xl font-bold leading-tight tracking-[-0.015em]">Optimizing AWS S3 Costs for Small and Medium Businesses</h1>
+</div>
+<article class="prose prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-300">
+<p>A comprehensive guide to understanding S3 storage classes, lifecycle policies, and monitoring tools to effectively reduce your monthly AWS bill without compromising on performance or accessibility.</p>
+<p>In today's cloud-centric world, leveraging Amazon Web Services (AWS) is a game-changer for SMBs. However, without careful management, costs can quickly spiral. Amazon S3, while cost-effective, requires a strategic approach to ensure you're only paying for what you truly need. This article will walk you through the key strategies for optimizing your S3 costs.</p>
+<h2>Understanding S3 Storage Classes</h2>
+<p>The first step to cost optimization is choosing the right storage class for your data. AWS offers a range of options, each designed for different access patterns and durability requirements. From S3 Standard for frequently accessed data to S3 Glacier Deep Archive for long-term archiving, selecting the appropriate class can lead to significant savings.</p>
+<ul>
+<li><strong>S3 Standard:</strong> For general-purpose storage of frequently accessed data.</li>
+<li><strong>S3 Intelligent-Tiering:</strong> For data with unknown or changing access patterns.</li>
+<li><strong>S3 Standard-IA &amp; One Zone-IA:</strong> For long-lived, but less frequently accessed data.</li>
+<li><strong>S3 Glacier Instant Retrieval, Flexible Retrieval, &amp; Deep Archive:</strong> For long-term archive and digital preservation.</li>
+</ul>
+<h2>Implementing Lifecycle Policies</h2>
+<p>Automating data transition between storage classes is crucial. Lifecycle policies allow you to automatically move objects to cheaper storage tiers or delete them after a certain period. For example, you can set a policy to move log files from S3 Standard to S3 Glacier Deep Archive after 90 days, and then delete them after 7 years to comply with regulations.</p>
+<figure>
+<img alt="A diagram illustrating data lifecycle management flow in AWS." class="rounded-lg border border-slate-200 dark:border-slate-800" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATYnF-Ya9jHOrtUwmXySV6F1ZMi3KJrFN6B8RMnUnPnQy-Vvi3I3B3CoBcyyMRF4RAK4ErIEdvs86WV0v5Qn23uFuV33v07gny7V-c3cpswVd72PKblu-jLxNw-8iUY2H_rOVhu2xiSYaixdXxfOPRXOwQmlyo3imml2umQoSuDrmJppQ4Rfr2_ZxY6_8_ltgkwd3tNBxGXnwJJS8Kpqa6udD4VqSiOz296iai52fy7Xf4myCZpV5_Jjg54dyrcKfmaWtVpfZb0sWG"/>
+<figcaption class="text-center text-sm text-slate-500 dark:text-slate-400 mt-2">Visualizing S3 lifecycle policies for automated data transition.</figcaption>
+</figure>
+<h2>Monitoring and Analysis</h2>
+<p>You can't optimize what you can't measure. Use tools like AWS Cost Explorer and S3 Storage Lens to get insights into your storage usage and costs. These tools help you identify trends, pinpoint cost drivers, and make informed decisions about your optimization strategy. Regularly reviewing these reports is key to maintaining a cost-effective S3 implementation.</p>
+</article>
+<div class="border-t border-slate-200 dark:border-slate-800 pt-6">
+<h3 class="text-base font-semibold text-[#0d161c] dark:text-slate-200 mb-3">Related Tags</h3>
+<div class="flex flex-wrap gap-2">
+<button class="flex min-w-[60px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium leading-normal">
+<span class="truncate">AWS</span>
+</button>
+<button class="flex min-w-[60px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium leading-normal">
+<span class="truncate">Cost Optimization</span>
+</button>
+<button class="flex min-w-[60px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium leading-normal">
+<span class="truncate">S3</span>
+</button>
+<button class="flex min-w-[60px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium leading-normal">
+<span class="truncate">SMB</span>
+</button>
+<button class="flex min-w-[60px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium leading-normal">
+<span class="truncate">Cloud Storage</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+</body></html>

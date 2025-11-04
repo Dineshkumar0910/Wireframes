@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Redington AWS SMB Platform - Notifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#0b84da",
+              "background-light": "#f5f7f8",
+              "background-dark": "#101b22",
+              "content-light": "#ffffff",
+              "content-dark": "#182631",
+              "text-light-primary": "#0d161c",
+              "text-dark-primary": "#ffffff",
+              "text-light-secondary": "#497a9c",
+              "text-dark-secondary": "#a1b4c1",
+              "border-light": "#e7eef4",
+              "border-dark": "#334155"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-light-primary dark:text-text-dark-primary">
+<div class="relative flex h-screen w-full flex-col items-center">
+<!-- Top Navigation Bar -->
+<header class="flex w-full max-w-7xl items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-10 py-3">
+<div class="flex items-center gap-4 text-text-light-primary dark:text-text-dark-primary">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Redington AWS SMB Platform</h2>
+</div>
+<div class="flex flex-1 items-center justify-end gap-6">
+<nav class="flex items-center gap-8">
+<a class="text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary hover:text-primary dark:hover:text-primary" href="#">Dashboard</a>
+<a class="text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary hover:text-primary dark:hover:text-primary" href="#">Partners</a>
+<a class="text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary hover:text-primary dark:hover:text-primary" href="#">Support</a>
+<a class="text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary hover:text-primary dark:hover:text-primary" href="#">Events</a>
+</nav>
+<div class="flex items-center gap-2">
+<!-- Notification Dropdown -->
+<div class="relative group">
+<button class="relative flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-border-light dark:bg-border-dark text-text-light-primary dark:text-text-dark-primary">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-2 right-2 flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+</span>
+</button>
+<!-- Dropdown Panel -->
+<div class="absolute right-0 top-full mt-2 w-96 origin-top-right scale-95 transform-gpu opacity-0 transition-all duration-200 ease-in-out group-hover:scale-100 group-hover:opacity-100">
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-content-light dark:bg-content-dark shadow-lg">
+<!-- Panel Header -->
+<div class="px-4 pt-4 pb-2">
+<h3 class="text-lg font-bold leading-tight tracking-tight">Notifications</h3>
+</div>
+<!-- Notification List -->
+<div class="flex flex-col">
+<a class="block hover:bg-background-light dark:hover:bg-background-dark" href="#">
+<div class="flex items-center gap-4 px-4 py-3 min-h-[72px]">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-green-500/20 text-green-500">
+<span class="material-symbols-outlined text-2xl">check_circle</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-medium leading-normal line-clamp-1 text-text-light-primary dark:text-text-dark-primary">Partner Approved</p>
+<p class="text-sm font-normal leading-normal line-clamp-2 text-text-light-secondary dark:text-text-dark-secondary">Your application for the 'Cloud Starter' program has been approved.</p>
+</div>
+</div>
+</a>
+<a class="block hover:bg-background-light dark:hover:bg-background-dark" href="#">
+<div class="flex items-center gap-4 px-4 py-3 min-h-[72px]">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-amber-500/20 text-amber-500">
+<span class="material-symbols-outlined text-2xl">confirmation_number</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-medium leading-normal line-clamp-1 text-text-light-primary dark:text-text-dark-primary">Ticket Resolved</p>
+<p class="text-sm font-normal leading-normal line-clamp-2 text-text-light-secondary dark:text-text-dark-secondary">Support ticket #T54321 has been closed.</p>
+</div>
+</div>
+</a>
+<a class="block hover:bg-background-light dark:hover:bg-background-dark" href="#">
+<div class="flex items-center gap-4 px-4 py-3 min-h-[72px]">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-cyan-500/20 text-cyan-500">
+<span class="material-symbols-outlined text-2xl">calendar_today</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-medium leading-normal line-clamp-1 text-text-light-primary dark:text-text-dark-primary">Event Reminder</p>
+<p class="text-sm font-normal leading-normal line-clamp-2 text-text-light-secondary dark:text-text-dark-secondary">Webinar: 'Maximizing AWS Savings' starts in 1 hour.</p>
+</div>
+</div>
+</a>
+<a class="block hover:bg-background-light dark:hover:bg-background-dark" href="#">
+<div class="flex items-center gap-4 px-4 py-3 min-h-[72px]">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-2xl">person_add</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-medium leading-normal line-clamp-1 text-text-light-primary dark:text-text-dark-primary">New Lead Assigned</p>
+<p class="text-sm font-normal leading-normal line-clamp-2 text-text-light-secondary dark:text-text-dark-secondary">A new SMB lead has been assigned to your pipeline.</p>
+</div>
+</div>
+</a>
+</div>
+<!-- Panel Footer -->
+<a class="block w-full border-t border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark py-3 text-center text-sm font-medium text-primary hover:underline" href="#">
+                                    View All Notifications
+                                </a>
+</div>
+</div>
+</div>
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-border-light dark:bg-border-dark text-text-light-primary dark:text-text-dark-primary">
+<span class="material-symbols-outlined text-xl">help_outline</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBIfFRtqDGChUz8BKDc3Z91N0TPLRi-24YZiY_ZfCaf9gNqyL9R94gqZeFUT9-UpdXM-A1_5-7dFdl7F1qm2lOjTYshlLRZGZpiohTgukttdJRKca76wbby5yNteAUauliUChBGvea5LFglDyTVB2y4QZ8JLYzJWw73cf1OdNxETNk-Zn1AuxMXthhtCfbYHYHT4fNWgZWUbFipFxNFIdDO-mWfEzVV-53YEfXLypEADNDQKYkdW1yyeAyYHY_2jjjIYS7cZyo_lmxk");'></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex w-full max-w-7xl flex-1 flex-col items-center justify-center p-10">
+<div class="text-center">
+<h1 class="text-4xl font-bold tracking-tight text-text-light-primary dark:text-text-dark-primary">Partner Dashboard</h1>
+<p class="mt-4 text-lg text-text-light-secondary dark:text-text-dark-secondary">Hover over the bell icon to see your notifications.</p>
+</div>
+</main>
+</div>
+</body></html>
