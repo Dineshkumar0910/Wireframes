@@ -1,0 +1,39 @@
+<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#F4F5F7"/>
+
+  <!-- Side Navigation -->
+  <rect x="0" y="0" width="256" height="1080" fill="#FFFFFF"/>
+  <rect x="20" y="20" width="40" height="40" rx="20" ry="20" fill="#E5E7EB"/>
+  <text x="70" y="40" font-family="Inter" font-size="16" font-weight="medium" fill="#172B4D">Admin User</text>
+  <text x="70" y="60" font-family="Inter" font-size="14" fill="#5E6C84">Redington AWS</text>
+
+  <g transform="translate(20, 100)">
+    <rect y="0" width="216" height="40" rx="8" ry="8" fill="transparent"/>
+    <text x="50" y="25" font-family="Inter" font-size="14" fill="#172B4D">Dashboard</text>
+    <rect y="50" width="216" height="40" rx="8" ry="8" fill="#0052CC" fill-opacity="0.1"/>
+    <text x="50" y="75" font-family="Inter" font-size="14" font-weight="medium" fill="#0052CC">Publisher Requests</text>
+    <rect y="100" width="216" height="40" rx="8" ry="8" fill="transparent"/>
+    <text x="50" y="125" font-family="Inter" font-size="14" fill="#172B4D">Partners</text>
+    <rect y="150" width="216" height="40" rx="8" ry="8" fill="transparent"/>
+    <text x="50" y="175" font-family="Inter" font-size="14" fill="#172B4D">Analytics</text>
+    <rect y="200" width="216" height="40" rx="8" ry="8" fill="transparent"/>
+    <text x="50" y="225" font-family="Inter" font-size="14" fill="#172B4D">Settings</text>
+  </g>
+
+  <!-- Top Navigation -->
+  <rect x="256" y="0" width="1664" height="64" fill="#FFFFFF"/>
+  <text x="280" y="40" font-family="Inter" font-size="18" font-weight="bold" fill="#172B4D">Redington AWS SMB Platform</text>
+  <rect x="1560" y="12" width="40" height="40" rx="20" ry="20" fill="#F4F5F7"/>
+  <rect x="1620" y="12" width="40" height="40" rx="20" ry="20" fill="#E5E7EB"/>
+
+  <!-- Main Content -->
+  <g transform="translate(280, 80)">
+    <!-- Header -->
+    <text y="40" font-family="Inter" font-size="30" font-weight="bold" fill="#172B4D">Publisher Requests</text>
+    <text y="70" font-family="Inter" font-size="16" fill="#5E6C84">Manage all publisher applications from this screen.</text>
+
+    <!-- Table Card -->
+    <rect y="120" width="1620" height="600" rx="12" ry="12" fill="#FFFFFF" stroke="#DFE1E6" stroke-width="1"/>
+  </g>
+</svg>

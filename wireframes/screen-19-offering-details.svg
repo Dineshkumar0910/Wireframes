@@ -1,0 +1,53 @@
+<svg width="1920" height="1080" xmlns="http://www.w.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#F5F7F8"/>
+
+  <!-- Side Navigation -->
+  <rect x="0" y="0" width="256" height="1080" fill="#FFFFFF"/>
+  <rect x="20" y="20" width="40" height="40" rx="20" ry="20" fill="#E5E7EB"/>
+  <text x="70" y="40" font-family="Inter" font-size="16" font-weight="medium" fill="#1A1A1A">Redington AWS</text>
+  <text x="70" y="60" font-family="Inter" font-size="14" fill="#6B7280">SMB Platform</text>
+
+  <g transform="translate(20, 100)">
+    <rect y="0" width="216" height="40" rx="8" ry="8" fill="transparent"/>
+    <text x="50" y="25" font-family="Inter" font-size="14" fill="#6B7280">Dashboard</text>
+    <rect y="50" width="216" height="40" rx="8" ry="8" fill="#D6EAF8"/>
+    <text x="50" y="75" font-family="Inter" font-size="14" font-weight="medium" fill="#0071C2">Offerings</text>
+    <rect y="100" width="216" height="40" rx="8" ry="8" fill="transparent"/>
+    <text x="50" y="125" font-family="Inter" font-size="14" fill="#6B7280">Analytics</text>
+    <rect y="150" width="216" height="40" rx="8" ry="8" fill="transparent"/>
+    <text x="50" y="175" font-family="Inter" font-size="14" fill="#6B7280">Partners</text>
+    <rect y="200" width="216" height="40" rx="8" ry="8" fill="transparent"/>
+    <text x="50" y="225" font-family="Inter" font-size="14" fill="#6B7280">Settings</text>
+  </g>
+
+  <!-- Top Navigation -->
+  <rect x="256" y="0" width="1664" height="64" fill="#FFFFFF"/>
+  <text x="280" y="40" font-family="Inter" font-size="18" font-weight="bold" fill="#1A1A1A">Partner Dashboard</text>
+  <rect x="1620" y="12" width="40" height="40" rx="20" ry="20" fill="#E5E7EB"/>
+
+  <!-- Main Content -->
+  <g transform="translate(280, 80)">
+    <!-- Header -->
+    <text y="20" font-family="Inter" font-size="14" fill="#6B7280">Offerings / Cloud Backup Solution</text>
+    <text y="60" font-family="Inter" font-size="36" font-weight="bold" fill="#1A1A1A">Cloud Backup Solution</text>
+
+    <!-- Tabs -->
+    <text x="0" y="120" font-family="Inter" font-size="14" font-weight="bold" fill="#0071C2" text-decoration="underline">Overview</text>
+    <text x="100" y="120" font-family="Inter" font-size="14" font-weight="bold" fill="#6B7280">Metadata</text>
+    <text x="200" y="120" font-family="Inter" font-size="14" font-weight="bold" fill="#6B7280">Documents</text>
+    <text x="320" y="120" font-family="Inter" font-size="14" font-weight="bold" fill="#6B7280">Comments</text>
+
+    <!-- Offering Summary Card -->
+    <rect y="160" width="1000" height="250" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="20" y="210" font-family="Inter" font-size="18" font-weight="bold">Offering Summary</text>
+
+    <!-- Pricing Card -->
+    <rect y="430" width="1000" height="200" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="20" y="480" font-family="Inter" font-size="18" font-weight="bold">Pricing Information</text>
+
+    <!-- Publisher Card -->
+    <rect x="1050" y="160" width="400" height="200" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="1070" y="210" font-family="Inter" font-size="18" font-weight="bold">Publisher Details</text>
+  </g>
+</svg>

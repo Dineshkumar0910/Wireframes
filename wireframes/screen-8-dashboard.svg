@@ -1,0 +1,60 @@
+<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#F5F7F8"/>
+
+  <!-- Side Navigation -->
+  <rect x="0" y="0" width="256" height="1080" fill="#FFFFFF"/>
+  <rect x="20" y="20" width="40" height="40" rx="20" ry="20" fill="#E5E7EB"/>
+  <text x="70" y="40" font-family="Inter" font-size="16" font-weight="medium" fill="#1A1A1A">Redington</text>
+  <text x="70" y="60" font-family="Inter" font-size="14" fill="#6B7280">Partner Portal</text>
+
+  <g transform="translate(20, 100)">
+    <rect y="0" width="216" height="40" rx="8" ry="8" fill="#D6EAF8"/>
+    <text x="50" y="25" font-family="Inter" font-size="14" font-weight="medium" fill="#0071C2">Dashboard</text>
+    <rect y="50" width="216" height="40" rx="8" ry="8" fill="transparent"/>
+    <text x="50" y="75" font-family="Inter" font-size="14" fill="#6B7280">Offerings</text>
+    <rect y="100" width="216" height="40" rx="8" ry="8" fill="transparent"/>
+    <text x="50" y="125" font-family="Inter" font-size="14" fill="#6B7280">Publisher Requests</text>
+    <rect y="150" width="216" height="40" rx="8" ry="8" fill="transparent"/>
+    <text x="50" y="175" font-family="Inter" font-size="14" fill="#6B7280">Helpdesk</text>
+  </g>
+
+  <!-- Top Navigation -->
+  <rect x="256" y="0" width="1664" height="64" fill="#FFFFFF"/>
+  <text x="280" y="40" font-family="Inter" font-size="18" font-weight="bold" fill="#1A1A1A">Dashboard</text>
+  <rect x="1500" y="12" width="100" height="40" rx="8" ry="8" fill="#F3F4F6"/>
+  <rect x="1620" y="12" width="40" height="40" rx="20" ry="20" fill="#E5E7EB"/>
+
+  <!-- Main Content -->
+  <g transform="translate(280, 80)">
+    <!-- Header -->
+    <text y="40" font-family="Inter" font-size="30" font-weight="bold" fill="#1A1A1A">Welcome back, Partner Name!</text>
+    <text y="70" font-family="Inter" font-size="16" fill="#6B7280">Here's a summary of your activity.</text>
+
+    <!-- Stats Cards -->
+    <g transform="translate(0, 120)">
+      <rect x="0" y="0" width="390" height="100" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="20" y="40" font-family="Inter" font-size="16" fill="#1A1A1A">My Active Offerings</text>
+      <text x="20" y="80" font-family="Inter" font-size="36" font-weight="bold" fill="#1A1A1A">12</text>
+
+      <rect x="410" y="0" width="390" height="100" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="430" y="40" font-family="Inter" font-size="16" fill="#1A1A1A">Pending Approval Requests</text>
+      <text x="430" y="80" font-family="Inter" font-size="36" font-weight="bold" fill="#1A1A1A">3</text>
+
+      <rect x="820" y="0" width="390" height="100" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="840" y="40" font-family="Inter" font-size="16" fill="#1A1A1A">Open Tickets</text>
+      <text x="840" y="80" font-family="Inter" font-size="36" font-weight="bold" fill="#1A1A1A">5</text>
+
+      <rect x="1230" y="0" width="390" height="100" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="1250" y="40" font-family="Inter" font-size="16" fill="#1A1A1A">Feedback Received</text>
+      <text x="1250" y="80" font-family="Inter" font-size="36" font-weight="bold" fill="#1A1A1A">28</text>
+    </g>
+
+    <!-- Chart and Table Section -->
+    <rect y="260" width="1050" height="400" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="20" y="300" font-family="Inter" font-size="18" font-weight="semibold">Offerings Overview</text>
+
+    <rect x="1070" y="260" width="550" height="400" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="1090" y="300" font-family="Inter" font-size="18" font-weight="semibold">Announcements</text>
+  </g>
+</svg>
