@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Partner Portal Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#0070c0",
+              "background-light": "#F7F8FA",
+              "background-dark": "#0f1b23",
+              "text-primary-light": "#1E1E1E",
+              "text-primary-dark": "#f0f0f0",
+              "text-secondary-light": "#6B7280",
+              "text-secondary-dark": "#9ca3af",
+              "success": "#4CAF50",
+              "error": "#E53935",
+              "border-light": "#E5E7EB",
+              "border-dark": "#374151"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-primary-light dark:text-text-primary-dark">
+<div class="relative flex min-h-screen w-full flex-col items-center justify-center p-4">
+<div class="flex w-full max-w-lg flex-col items-center justify-center">
+<!-- Logo Placeholder -->
+<div class="mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-4xl">cloud</span>
+<span class="text-2xl font-bold tracking-tight text-text-primary-light dark:text-text-primary-dark">Redington AWS</span>
+</div>
+<!-- Main Card -->
+<div class="w-full rounded-xl border border-border-light dark:border-border-dark bg-white dark:bg-background-dark p-8 shadow-sm">
+<!-- Page Heading -->
+<div class="mb-6 flex flex-col gap-1 text-center">
+<h1 class="text-2xl font-bold leading-tight text-text-primary-light dark:text-text-primary-dark">Partner Portal Login</h1>
+<p class="text-sm leading-normal text-text-secondary-light dark:text-text-secondary-dark">Welcome back, please sign in to your account.</p>
+</div>
+<!-- SingleButton: SSO Login -->
+<div class="mb-6 flex justify-center">
+<button class="flex w-full max-w-xs cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white gap-2 pl-4 text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-background-dark">
+<svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24"><path d="M11.5 21.5h-10v-10h10v10ZM22.5 21.5h-10v-10h10v10ZM11.5 10.5h-10v-10h10v10ZM22.5 10.5h-10v-10h10v10Z"></path></svg>
+<span class="truncate">Sign in with Azure AD</span>
+</button>
+</div>
+<!-- MetaText: Separator -->
+<div class="relative mb-6 flex items-center">
+<div class="flex-grow border-t border-border-light dark:border-border-dark"></div>
+<p class="mx-4 flex-shrink text-sm font-normal leading-normal text-text-secondary-light dark:text-text-secondary-dark">or</p>
+<div class="flex-grow border-t border-border-light dark:border-border-dark"></div>
+</div>
+<!-- TextField: Email for Password Reset -->
+<div class="mb-4">
+<label class="flex flex-col">
+<p class="pb-2 text-sm font-medium leading-normal text-text-primary-light dark:text-text-primary-dark">Forgot your password?</p>
+<input class="form-input flex h-12 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-border-light bg-background-light px-4 py-2 text-base font-normal leading-normal text-text-primary-light placeholder:text-text-secondary-light focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-border-dark dark:bg-background-dark dark:text-text-primary-dark dark:placeholder:text-text-secondary-dark" placeholder="Enter your email address" type="email" value=""/>
+</label>
+</div>
+<!-- Secondary Button: Send Reset Link -->
+<div class="flex justify-center">
+<button class="flex min-w-[84px] w-full max-w-xs cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary/10 text-primary gap-2 text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/20 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:bg-primary/20 dark:hover:bg-primary/30 dark:focus:ring-offset-background-dark">
+<span class="truncate">Send Password Reset Link</span>
+</button>
+</div>
+<!-- Success Message -->
+<!-- <div class="mt-4 rounded-lg bg-success/10 p-4 text-center text-sm text-success">
+                    <p>Success! A password reset link has been sent to your email.</p>
+                </div> -->
+<!-- Error Message -->
+<!-- <div class="mt-4 rounded-lg bg-error/10 p-4 text-center text-sm text-error">
+                    <p>Error! The email address provided was not found.</p>
+                </div> -->
+</div>
+<!-- Footer Links -->
+<div class="mt-8 flex gap-6 text-center text-sm">
+<a class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary dark:hover:text-primary" href="#">Help</a>
+<a class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary dark:hover:text-primary" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</body></html>
